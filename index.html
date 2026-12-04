@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RION // AKHAND GOLDEN DRAGON COMMAND</title>
+  <title>RION // AKHAND SOVEREIGN LION COMMAND</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -127,8 +127,8 @@
       border-color: rgba(224, 184, 92, 0.34);
     }
 
-    /* HERO WITH LIVE GOLDEN DRAGON STAGE */
-    header.dragon-hero {
+    /* HERO WITH FEROCIOUS ROARING LION STAGE */
+    header.lion-hero {
       padding: 28px 32px;
       border-color: var(--line-gold);
       background: linear-gradient(135deg, rgba(25, 34, 54, 0.88) 0%, rgba(13, 19, 32, 0.84) 55%, rgba(28, 36, 56, 0.88) 100%);
@@ -136,7 +136,7 @@
       overflow: hidden;
     }
 
-    header.dragon-hero::after {
+    header.lion-hero::after {
       content: "";
       position: absolute;
       inset: 0 0 auto 0;
@@ -169,7 +169,7 @@
       margin-bottom: 6px;
     }
 
-    .dragon-hero h1 {
+    .lion-hero h1 {
       font-family: 'Cinzel', serif;
       font-size: clamp(1.75rem, 3.2vw, 2.55rem);
       font-weight: 700;
@@ -213,46 +213,77 @@
       color: var(--ink-muted);
     }
 
-    /* PHOTOREALISTIC + LIVE ANIMATED GOLDEN DRAGON STAGE */
-    .dragon-stage {
+    /* FEROCIOUS MAJESTIC ROARING LION STAGE */
+    .lion-stage {
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(224, 184, 92, 0.42);
-      background: radial-gradient(circle at 65% 35%, rgba(250, 224, 152, 0.2), rgba(10, 15, 25, 0.95) 75%);
-      min-height: 265px;
+      border: 1px solid rgba(224, 184, 92, 0.45);
+      background: radial-gradient(circle at 60% 35%, rgba(250, 224, 152, 0.22), rgba(10, 15, 25, 0.96) 78%);
+      min-height: 270px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 35px rgba(224, 184, 92, 0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 38px rgba(224, 184, 92, 0.18);
     }
 
-    .dragon-stage img.dragon-photo {
+    .lion-stage img.lion-photo {
       width: 100%;
-      height: 265px;
+      height: 270px;
       object-fit: cover;
-      filter: contrast(1.08) saturate(1.15) brightness(0.88);
+      object-position: center 22%;
+      filter: contrast(1.12) saturate(1.18) brightness(0.92);
       transform-origin: center;
-      animation: dragonBreath 7s ease-in-out infinite;
+      animation: lionRoarSurge 6.5s ease-in-out infinite;
     }
 
-    @keyframes dragonBreath {
+    .lion-stage.roaring img.lion-photo {
+      animation: lionActiveRoar 0.85s ease-in-out 2;
+    }
+
+    @keyframes lionRoarSurge {
       0%, 100% { transform: scale(1) translateY(0px); }
-      50% { transform: scale(1.045) translateY(-4px); }
+      45% { transform: scale(1.04) translateY(-3px); }
+      55% { transform: scale(1.075) translateY(-6px); }
     }
 
-    .dragon-overlay-hud {
+    @keyframes lionActiveRoar {
+      0%, 100% { transform: scale(1.03) translate(0, 0); }
+      25% { transform: scale(1.1) translate(-3px, -5px); }
+      50% { transform: scale(1.12) translate(3px, -6px); }
+      75% { transform: scale(1.08) translate(-2px, -3px); }
+    }
+
+    .roar-wave {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 2px solid rgba(250, 224, 152, 0.45);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .lion-stage.roaring .roar-wave {
+      animation: roarRipple 1.5s ease-out forwards;
+    }
+
+    @keyframes roarRipple {
+      0% { transform: scale(0.55); opacity: 0.9; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+
+    .lion-overlay-hud {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(8, 11, 18, 0.15) 0%, rgba(8, 11, 18, 0.78) 100%);
+      background: linear-gradient(180deg, rgba(8, 11, 18, 0.12) 0%, rgba(8, 11, 18, 0.8) 100%);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding: 14px 16px;
-      pointer-events: none;
     }
 
-    .dragon-hud-top {
+    .lion-hud-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -260,6 +291,33 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--gold-bright);
+    }
+
+    .lion-hud-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .roar-btn {
+      background: linear-gradient(135deg, rgba(250, 224, 152, 0.25), rgba(224, 184, 92, 0.12));
+      border: 1px solid var(--gold-bright);
+      color: var(--gold-bright);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .roar-btn:hover {
+      background: var(--gold-bright);
+      color: #080b12;
     }
 
     .pulse-dot {
@@ -276,21 +334,6 @@
     @keyframes pulseGlow {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.35); opacity: 0.65; }
-    }
-
-    .dragon-orbit-ring {
-      position: absolute;
-      width: 190px;
-      height: 190px;
-      border-radius: 50%;
-      border: 1px dashed rgba(250, 224, 152, 0.35);
-      animation: slowSpin 26s linear infinite;
-      pointer-events: none;
-    }
-
-    @keyframes slowSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
     }
 
     /* LIVE MOVING OBJECTS RIBBON */
@@ -879,11 +922,11 @@
 
   <div class="container">
 
-    <!-- HERO WITH GOLDEN DRAGON & LIVE CLOCK -->
-    <header class="glass dragon-hero">
+    <!-- HERO WITH FEROCIOUS MAJESTIC ROARING LION & LIVE CLOCK -->
+    <header class="glass lion-hero">
       <div class="hero-grid">
         <div>
-          <div class="eyebrow">✦ Rion Majesty • Akhand Golden Dragon Suite</div>
+          <div class="eyebrow">✦ Rion Majesty • Akhand Sovereign Lion Suite</div>
           <h1>SAMRAJYA // AKHAND HORIZON</h1>
           <p class="hero-copy">
             Anchored to <strong>04 Dec 2026 at 05:05 AM IST</strong> • 365-Day Akhand Brahmacharya Timeline, Live Habit/Notes/Journal Engine, Sidereal Charts & <code>r/semenretention</code> Insights.
@@ -900,20 +943,23 @@
           </div>
         </div>
 
-        <div class="dragon-stage">
-          <div class="dragon-orbit-ring"></div>
+        <div class="lion-stage" id="lionStage">
+          <div class="roar-wave"></div>
           <img
-            class="dragon-photo"
-            src="https://www.lladro.com/media/catalog/product/cache/c663c9190a9709136d2f86eddaea803b/0/1/01002032e.jpg"
-            alt="Photorealistic Golden Dragon Sculpture"
+            class="lion-photo"
+            src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1200&q=85"
+            alt="Ferocious Majestic Roaring Lion"
           />
-          <div class="dragon-overlay-hud">
-            <div class="dragon-hud-top">
-              <span><span class="pulse-dot"></span>GOLDEN DRAGON TELEMETRY</span>
+          <div class="lion-overlay-hud">
+            <div class="lion-hud-top">
+              <span><span class="pulse-dot"></span>SOVEREIGN LION TELEMETRY</span>
               <span>AKHAND 365 ARC</span>
             </div>
-            <div style="font-size:0.78rem; color:#f8fafc; font-weight:600;">
-              Sovereign Composure • Steady Heat • Grounded Execution
+            <div class="lion-hud-bottom">
+              <span style="font-size:0.78rem; color:#f8fafc; font-weight:600;" id="lionStatusText">
+                King's Roar • Fierce Poise • Grounded Power
+              </span>
+              <button class="roar-btn" onclick="triggerLionRoar()">🦁 Roar Surge</button>
             </div>
           </div>
         </div>
@@ -926,7 +972,7 @@
         ◈ Live Orbit
       </span>
       <div class="track-stage">
-        <div class="moving-orbiter">🐉 Golden Dragon • Akhand 365</div>
+        <div class="moving-orbiter">🦁 Sovereign Lion • Akhand 365</div>
         <div class="moving-orbiter secondary">✦ Venus Direct Libra → Swati</div>
       </div>
     </section>
@@ -1116,7 +1162,7 @@
     </section>
 
     <footer>
-      RION MAJESTY • AKHAND GOLDEN DRAGON SUITE • 04 DEC 2026 (05:05 AM IST) → 04 DEC 2027
+      RION MAJESTY • AKHAND SOVEREIGN LION SUITE • 04 DEC 2026 (05:05 AM IST) → 04 DEC 2027
     </footer>
 
   </div>
@@ -1125,25 +1171,25 @@
     const START_MS = new Date('2026-12-04T05:05:00+05:30').getTime();
     const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 
-    const HABITS_KEY = 'rion_dragon_habits_v1';
-    const NOTES_KEY = 'rion_dragon_notes_v1';
+    const HABITS_KEY = 'rion_lion_habits_v1';
+    const NOTES_KEY = 'rion_lion_notes_v1';
 
     const defaultHabits = [
-      { id: 'dh1', title: '05:05 AM Akhand Anchor & Warm Water', sub: 'Morning poise & hydration', streak: 1, done: true },
-      { id: 'dh2', title: 'Cold Shower & Crisp Grooming', sub: 'Nervous system & physical reset', streak: 1, done: false },
-      { id: 'dh3', title: 'Workout / Calisthenics / Sprints', sub: 'Strength & mental clarity', streak: 1, done: false },
-      { id: 'dh4', title: 'Desk Air Gap (No Bed Scrolling)', sub: 'Focused attention perimeter', streak: 1, done: false },
-      { id: 'dh5', title: 'EMPR Exports & Arvan Energy Parseh', sub: 'Steady trade & deal execution', streak: 1, done: false },
-      { id: 'dh6', title: 'Calm, Unhurried Relational Frame', sub: 'Warmth without over-analyzing', streak: 1, done: false }
+      { id: 'lh1', title: '05:05 AM Akhand Anchor & Warm Water', sub: 'Morning poise & hydration', streak: 1, done: true },
+      { id: 'lh2', title: 'Cold Shower & Crisp Grooming', sub: 'Nervous system & physical reset', streak: 1, done: false },
+      { id: 'lh3', title: 'Workout / Calisthenics / Sprints', sub: 'Strength & mental clarity', streak: 1, done: false },
+      { id: 'lh4', title: 'Desk Air Gap (No Bed Scrolling)', sub: 'Focused attention perimeter', streak: 1, done: false },
+      { id: 'lh5', title: 'EMPR Exports & Arvan Energy Parseh', sub: 'Steady trade & deal execution', streak: 1, done: false },
+      { id: 'lh6', title: 'Calm, Unhurried Relational Frame', sub: 'Warmth without over-analyzing', streak: 1, done: false }
     ];
 
     let habits = JSON.parse(localStorage.getItem(HABITS_KEY)) || defaultHabits;
     let notes = JSON.parse(localStorage.getItem(NOTES_KEY)) || [
       {
-        id: 'init-note',
+        id: 'init-lion-note',
         category: 'Journal',
         title: 'Akhand 365-Day Arc Started (05:05 AM IST)',
-        body: 'Anchored the 1-year Akhand Brahmacharya timeline at 05:05 AM on 04 Dec 2026. Keeping composure steady, habits clean, and warmth effortless.',
+        body: 'Anchored the 1-year Akhand Brahmacharya timeline at 05:05 AM on 04 Dec 2026. Holding steady roar, calm composure, and decisive action.',
         time: '04 Dec 2026, 05:05 AM IST'
       }
     ];
@@ -1198,12 +1244,12 @@
         kicker: 'Daily Sovereign Dispatch',
         title: 'Steady Poise Always Outlasts Loud Reaction',
         body: 'When your center stays unhurried and warm, connection feels natural and your work stays sharp. Hold calm confidence across EMPR Exports, Arvan Energy Parseh, and your personal life.',
-        quote: '“True strength never rushes; it stands clear, warm, and certain.”'
+        quote: '“A true king never rushes; his presence speaks before a single word is raised.”'
       },
       {
         pill: 'Edition #02 • Chitra Axis',
         kicker: 'Daily Sovereign Dispatch',
-        title: 'Pairing Sharp Ambition With Genuine Tenderness',
+        title: 'Pairing Fierce Ambition With Genuine Tenderness',
         body: 'Decisive standards in business and discipline do not require hardness in love. Balancing calm leadership with playful warmth keeps attraction alive.',
         quote: '“Poise is the bridge between quiet power and open warmth.”'
       }
@@ -1212,6 +1258,18 @@
     let redditIdx = 0;
     let dispatchIdx = 0;
     let activeChart = 'transit';
+
+    function triggerLionRoar() {
+      const stage = document.getElementById('lionStage');
+      const status = document.getElementById('lionStatusText');
+      stage.classList.remove('roaring');
+      void stage.offsetWidth;
+      stage.classList.add('roaring');
+      status.textContent = 'ROAR SURGE ACTIVE • Sovereign Command Locked';
+      setTimeout(() => {
+        status.textContent = "King's Roar • Fierce Poise • Grounded Power";
+      }, 1800);
+    }
 
     function renderRedditAndDispatch() {
       const list = document.getElementById('redditSummariesList');
@@ -1271,7 +1329,7 @@
           { label: 'Ju ♋', deg: 105, color: '#34d399' }
         ],
         cards: [
-          { title: 'Swati Moon', sub: 'Libra Nakshatra', text: 'Natural balance, independence, and composed poise.' },
+          { title: 'Swati Moon', sub: 'Libra Nakshatra', body: 'Natural balance, independence, and composed poise.' },
           { title: 'Fire & Leadership', sub: 'Long-Term Vision', body: 'Drives enterprise building and clear direction.' },
           { title: 'Jupiter Growth', sub: 'Expansion Arc', body: 'Supports wisdom, steadiness, and upward progress.' },
           { title: 'Saturn Discipline', sub: 'Structured Mastery', body: 'Rewards patient consistency and clean execution.' }
@@ -1346,7 +1404,7 @@
         div.innerHTML = `
           <div class="a-title">${item.title}</div>
           <div class="a-sub">${item.sub}</div>
-          <div class="a-body">${item.body || item.text || ''}</div>
+          <div class="a-body">${item.body || ''}</div>
         `;
         grid.appendChild(div);
       });
@@ -1416,7 +1474,7 @@
       const inp = document.getElementById('newHabitText');
       const v = inp.value.trim();
       if (!v) return;
-      habits.push({ id: 'dh-' + Date.now(), title: v, sub: 'Custom habit', streak: 1, done: false });
+      habits.push({ id: 'lh-' + Date.now(), title: v, sub: 'Custom habit', streak: 1, done: false });
       inp.value = '';
       renderHabits();
     }
@@ -1465,7 +1523,7 @@
         hour12: true
       }) + ' IST';
 
-      notes.unshift({ id: 'n-' + Date.now(), category, title, body, time: stamp });
+      notes.unshift({ id: 'ln-' + Date.now(), category, title, body, time: stamp });
       document.getElementById('noteTitle').value = '';
       document.getElementById('noteBody').value = '';
       renderNotes();
