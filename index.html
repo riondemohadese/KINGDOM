@@ -1,29 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RION // 007 SOVEREIGN COMMAND CENTER</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RION // 007 AKHAND SOVEREIGN MATRIX</title>
   <style>
     :root {
-      --bg-void: #030304;
-      --bg-obsidian: #07080a;
-      --bg-card: #0b0d10;
-      --bg-card-hover: #101318;
-      --bg-navy-tint: #090e17;
-      --gold: #c9a255;
-      --gold-bright: #e3c27d;
-      --gold-dim: #5e491e;
-      --gold-glow: rgba(201, 162, 85, 0.16);
-      --titanium: #f3f4f6;
-      --platinum: #9ca3af;
-      --slate: #6b7280;
-      --crimson: #c82828;
-      --cyan: #18b8d4;
+      --bg-void: #020305;
+      --bg-panel: #07090e;
+      --bg-card: #0b0e16;
+      --bg-card-alt: #0e121d;
+      --gold: #d4af37;
+      --gold-bright: #f3d678;
+      --gold-dim: #665014;
+      --cyan: #18c8e8;
+      --cyan-dim: rgba(24, 200, 232, 0.14);
       --violet: #a855f7;
       --emerald: #10b981;
-      --border-hairline: rgba(201, 162, 85, 0.16);
-      --border-subtle: #191d24;
+      --crimson: #ef4444;
+      --titanium: #f8fafc;
+      --platinum: #94a3b8;
+      --slate: #64748b;
+      --border-gold: rgba(212, 175, 55, 0.24);
+      --border-hud: rgba(148, 163, 184, 0.14);
     }
 
     * {
@@ -36,559 +35,473 @@
     body {
       background-color: var(--bg-void);
       background-image:
-        radial-gradient(circle at 12% 0%, rgba(201, 162, 85, 0.08), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(24, 184, 212, 0.05), transparent 38%),
-        linear-gradient(180deg, #040507 0%, #020203 100%);
+        radial-gradient(circle at 10% 0%, rgba(212, 175, 55, 0.09), transparent 40%),
+        radial-gradient(circle at 90% 8%, rgba(24, 200, 232, 0.08), transparent 42%),
+        linear-gradient(rgba(24, 200, 232, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(24, 200, 232, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
       color: var(--titanium);
       min-height: 100vh;
-      padding: 28px 18px 48px;
+      padding: 24px 16px 56px;
       line-height: 1.55;
     }
 
-    .container {
-      max-width: 1460px;
+    .shell {
+      max-width: 1520px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 22px;
-    }
-
-    /* SOVEREIGN HEADER */
-    header.sovereign-header {
-      background: linear-gradient(135deg, #090b0f 0%, #050608 55%, #0a0c11 100%);
-      border: 1px solid var(--border-hairline);
-      border-radius: 6px;
-      padding: 28px 32px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(227, 194, 125, 0.18);
-    }
-
-    header.sovereign-header::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-bright), var(--gold), transparent);
-    }
-
-    .header-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
       gap: 20px;
     }
 
-    .brand-block .moniker-tag {
-      font-size: 0.72rem;
-      letter-spacing: 3.5px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    /* TOP FUTURISTIC HUD */
+    header.hud-header {
+      background: linear-gradient(135deg, rgba(11, 14, 22, 0.96) 0%, rgba(5, 7, 12, 0.98) 60%, rgba(12, 17, 29, 0.96) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 6px;
+      padding: 24px 30px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(243, 214, 120, 0.2);
     }
 
-    .brand-block h1 {
-      font-size: 2.15rem;
-      letter-spacing: 5px;
+    header.hud-header::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--gold-bright), var(--cyan), transparent);
+    }
+
+    .hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hud-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .hud-title {
+      font-size: 2.05rem;
+      letter-spacing: 4.5px;
       text-transform: uppercase;
       font-weight: 700;
-      background: linear-gradient(90deg, #ffffff 0%, #f3e2be 55%, var(--gold) 100%);
+      background: linear-gradient(90deg, #ffffff 0%, var(--gold-bright) 55%, var(--gold) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .brand-block .subtitle {
-      font-size: 0.85rem;
+    .hud-sub {
+      font-size: 0.84rem;
       color: var(--platinum);
-      letter-spacing: 1.8px;
-      margin-top: 6px;
+      letter-spacing: 1.4px;
+      margin-top: 4px;
     }
 
-    .live-clock-box {
-      text-align: right;
-      background: rgba(11, 13, 16, 0.85);
-      border: 1px solid var(--border-subtle);
-      padding: 12px 18px;
+    .clock-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hud);
       border-radius: 4px;
+      padding: 12px 18px;
+      text-align: right;
     }
 
-    .live-clock-box .ist-time {
-      font-size: 1.35rem;
+    .clock-panel .time {
+      font-size: 1.3rem;
       font-weight: 700;
       color: var(--gold-bright);
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
     }
 
-    .live-clock-box .ist-date {
-      font-size: 0.75rem;
+    .clock-panel .date {
+      font-size: 0.74rem;
       color: var(--platinum);
-      letter-spacing: 1.2px;
       text-transform: uppercase;
+      letter-spacing: 1.1px;
     }
 
-    .badge-strip {
+    .tag-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 20px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      gap: 9px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hud);
     }
 
-    .pill {
-      padding: 6px 13px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+    .tag {
+      padding: 5px 12px;
       border-radius: 3px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 1.1px;
       text-transform: uppercase;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hud);
       color: var(--titanium);
     }
 
-    .pill.gold { border-color: rgba(201, 162, 85, 0.4); color: var(--gold-bright); background: rgba(201, 162, 85, 0.06); }
-    .pill.cyan { border-color: rgba(24, 184, 212, 0.35); color: var(--cyan); background: rgba(24, 184, 212, 0.05); }
-    .pill.violet { border-color: rgba(168, 85, 247, 0.35); color: #d8b4fe; background: rgba(168, 85, 247, 0.05); }
-    .pill.emerald { border-color: rgba(16, 185, 129, 0.35); color: #6ee7b7; background: rgba(16, 185, 129, 0.05); }
-    .pill.crimson { border-color: rgba(200, 40, 40, 0.4); color: #fca5a5; background: rgba(200, 40, 40, 0.06); }
+    .tag.gold { border-color: rgba(212, 175, 55, 0.45); color: var(--gold-bright); background: rgba(212, 175, 55, 0.07); }
+    .tag.cyan { border-color: rgba(24, 200, 232, 0.45); color: var(--cyan); background: rgba(24, 200, 232, 0.07); }
+    .tag.emerald { border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; background: rgba(16, 185, 129, 0.07); }
+    .tag.violet { border-color: rgba(168, 85, 247, 0.45); color: #e9d5ff; background: rgba(168, 85, 247, 0.07); }
 
-    /* KPI METRICS */
-    .kpi-row {
+    /* KPI GRID */
+    .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
     }
 
-    @media (max-width: 1120px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) { .kpi-row { grid-template-columns: 1fr; } }
+    @media (max-width: 1120px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
 
-    .kpi-card {
+    .kpi {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-hud);
       border-radius: 5px;
-      padding: 20px 22px;
-      position: relative;
-      transition: border-color 0.25s ease, transform 0.25s ease;
+      padding: 18px 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .kpi-card:hover {
-      border-color: rgba(201, 162, 85, 0.35);
+    .kpi:hover {
       transform: translateY(-2px);
+      border-color: rgba(212, 175, 55, 0.4);
     }
 
-    .kpi-card .label {
+    .kpi .k-label {
       font-size: 0.72rem;
-      letter-spacing: 1.6px;
       text-transform: uppercase;
+      letter-spacing: 1.5px;
       color: var(--platinum);
     }
 
-    .kpi-card .value {
-      font-size: 2rem;
+    .kpi .k-val {
+      font-size: 1.9rem;
       font-weight: 700;
       color: #ffffff;
-      margin: 6px 0 4px;
-      letter-spacing: 0.8px;
+      margin: 6px 0 3px;
     }
 
-    .kpi-card .value.gold { color: var(--gold-bright); }
-    .kpi-card .value.cyan { color: var(--cyan); }
-    .kpi-card .value.violet { color: #d8b4fe; }
+    .kpi .k-val.gold { color: var(--gold-bright); }
+    .kpi .k-val.cyan { color: var(--cyan); }
+    .kpi .k-val.emerald { color: #34d399; }
 
-    .kpi-card .meta {
+    .kpi .k-sub {
       font-size: 0.78rem;
       color: var(--slate);
     }
 
-    /* DAILY TOP POST & DISPATCHES */
-    .editorial-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 20px;
-    }
-
-    @media (max-width: 1080px) { .editorial-grid { grid-template-columns: 1fr; } }
-
+    /* PANELS & BUTTONS */
     .panel {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-hud);
       border-radius: 6px;
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      gap: 15px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
     }
 
-    .panel-head {
+    .panel-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-hud);
     }
 
     .panel-title {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      color: var(--gold-bright);
     }
 
-    .btn-lux {
-      background: rgba(201, 162, 85, 0.08);
-      border: 1px solid rgba(201, 162, 85, 0.35);
+    .btn {
+      background: rgba(212, 175, 55, 0.09);
+      border: 1px solid rgba(212, 175, 55, 0.4);
       color: var(--gold-bright);
       padding: 7px 14px;
       border-radius: 3px;
       font-size: 0.74rem;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .btn-lux:hover {
-      background: rgba(201, 162, 85, 0.18);
-      border-color: var(--gold-bright);
+    .btn:hover {
+      background: rgba(212, 175, 55, 0.2);
       color: #ffffff;
     }
 
-    .top-post-feature {
-      background: linear-gradient(145deg, rgba(201, 162, 85, 0.07), rgba(9, 14, 23, 0.75));
-      border: 1px solid rgba(201, 162, 85, 0.28);
-      border-radius: 5px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .btn.cyan-btn {
+      background: rgba(24, 200, 232, 0.1);
+      border-color: rgba(24, 200, 232, 0.45);
+      color: var(--cyan);
     }
 
-    .top-post-feature .kicker {
+    .btn.cyan-btn:hover {
+      background: rgba(24, 200, 232, 0.22);
+      color: #ffffff;
+    }
+
+    /* 1-YEAR AKHAND BRAHMACHARYA TIMELINE */
+    .timeline-track-wrap {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hud);
+      border-radius: 5px;
+      padding: 16px;
+    }
+
+    .year-progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #111622;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 16px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .year-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold), var(--gold-bright));
+      transition: width 0.4s ease;
+    }
+
+    .milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 1120px) { .milestone-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .milestone-grid { grid-template-columns: 1fr; } }
+
+    .milestone-card {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-hud);
+      border-radius: 4px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .milestone-card.active-stage {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(24, 200, 232, 0.25);
+    }
+
+    .milestone-card .m-tag {
+      font-size: 0.7rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .milestone-card .m-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .milestone-card .m-date {
+      font-size: 0.75rem;
+      color: var(--cyan);
+    }
+
+    .milestone-card .m-desc {
+      font-size: 0.78rem;
+      color: var(--platinum);
+    }
+
+    /* TWO-COLUMN GRIDS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 1080px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .grid-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 1020px) { .grid-equal { grid-template-columns: 1fr; } }
+
+    /* TOP POST & ARTICLES */
+    .top-post-box {
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.08), rgba(24, 200, 232, 0.04));
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 5px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .top-post-box .kicker {
       font-size: 0.72rem;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--cyan);
     }
 
-    .top-post-feature h2 {
-      font-size: 1.45rem;
+    .top-post-box h2 {
+      font-size: 1.38rem;
       color: #ffffff;
-      line-height: 1.3;
     }
 
-    .top-post-feature p {
-      font-size: 0.9rem;
-      color: #d1d5db;
+    .top-post-box p {
+      font-size: 0.89rem;
+      color: #e2e8f0;
     }
 
-    .top-post-feature .quote-line {
+    .top-post-box blockquote {
       border-left: 2px solid var(--gold);
       padding-left: 12px;
       font-style: italic;
       color: var(--gold-bright);
-      font-size: 0.86rem;
-      margin-top: 4px;
+      font-size: 0.85rem;
     }
 
-    .article-stack {
+    .article-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .article-card {
-      background: var(--bg-obsidian);
-      border: 1px solid var(--border-subtle);
+    .article-item {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hud);
       border-radius: 4px;
-      padding: 13px 16px;
-      transition: border-color 0.2s ease;
+      padding: 12px 15px;
     }
 
-    .article-card:hover {
-      border-color: rgba(201, 162, 85, 0.35);
-    }
-
-    .article-card .art-meta {
+    .article-item .meta {
       display: flex;
       justify-content: space-between;
       font-size: 0.7rem;
       letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: var(--cyan);
+      color: var(--gold);
       margin-bottom: 4px;
     }
 
-    .article-card h3 {
-      font-size: 0.98rem;
+    .article-item h3 {
+      font-size: 0.96rem;
       color: #ffffff;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
-    .article-card p {
+    .article-item p {
       font-size: 0.8rem;
       color: var(--platinum);
     }
 
-    /* ASTROLOGICAL COMMAND & NATAL/TRANSIT CHARTS */
-    .astro-section-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1.15fr;
-      gap: 20px;
-    }
-
-    @media (max-width: 1120px) { .astro-section-grid { grid-template-columns: 1fr; } }
-
-    .chart-tabs {
+    /* ASTROLOGICAL WHEEL & CARDS */
+    .tab-bar {
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 7px;
     }
 
-    .tab-btn {
-      background: var(--bg-obsidian);
-      border: 1px solid var(--border-subtle);
+    .tab {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hud);
       color: var(--platinum);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 3px;
-      font-size: 0.73rem;
-      letter-spacing: 1.1px;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
       text-transform: uppercase;
       cursor: pointer;
     }
 
-    .tab-btn.active {
-      background: rgba(201, 162, 85, 0.14);
+    .tab.active {
+      background: rgba(212, 175, 55, 0.15);
       border-color: var(--gold);
       color: var(--gold-bright);
     }
 
-    .wheel-frame {
-      background: #040507;
-      border: 1px solid var(--border-subtle);
-      border-radius: 5px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .planet-matrix {
+    .astro-cards {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
-    @media (max-width: 650px) { .planet-matrix { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .astro-cards { grid-template-columns: 1fr; } }
 
-    .planet-tile {
-      background: var(--bg-obsidian);
-      border: 1px solid var(--border-subtle);
+    .astro-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hud);
       border-left: 3px solid var(--gold);
       border-radius: 3px;
       padding: 11px 13px;
     }
 
-    .planet-tile .p-name {
+    .astro-card .title {
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--gold-bright);
-      display: flex;
-      justify-content: space-between;
     }
 
-    .planet-tile .p-sign {
+    .astro-card .sub {
       font-size: 0.75rem;
       color: var(--cyan);
       margin-top: 2px;
     }
 
-    .planet-tile .p-note {
-      font-size: 0.76rem;
+    .astro-card .body {
+      font-size: 0.77rem;
       color: var(--platinum);
       margin-top: 4px;
     }
 
-    /* MAIN TELEMETRY & PROTOCOLS */
-    .main-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 20px;
-    }
-
-    .span-7 { grid-column: span 7; }
-    .span-5 { grid-column: span 5; }
-
-    @media (max-width: 1060px) {
-      .span-7, .span-5 { grid-column: span 12; }
-    }
-
-    .chart-box {
-      background: #040507;
-      border: 1px solid var(--border-subtle);
-      border-radius: 4px;
-      padding: 14px 12px 10px;
-    }
-
-    .legend-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 10px;
-      font-size: 0.74rem;
-      color: var(--platinum);
-    }
-
-    .legend-chip {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .swatch {
-      width: 15px;
-      height: 3px;
-      border-radius: 2px;
-    }
-
-    .brain-phases {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 640px) { .brain-phases { grid-template-columns: 1fr; } }
-
-    .phase-box {
-      background: var(--bg-obsidian);
-      border: 1px solid var(--border-subtle);
-      border-radius: 4px;
-      padding: 12px;
-    }
-
-    .phase-box.active {
-      border-color: var(--cyan);
-      background: rgba(24, 184, 212, 0.05);
-    }
-
-    .phase-box .ph-title {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--cyan);
-      letter-spacing: 0.8px;
-    }
-
-    .phase-box .ph-copy {
-      font-size: 0.74rem;
-      color: var(--platinum);
-      margin-top: 4px;
-    }
-
-    .brain-visual {
-      background: #040507;
-      border: 1px solid var(--border-subtle);
-      border-radius: 4px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .region-grid {
-      width: 100%;
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 680px) { .region-grid { grid-template-columns: 1fr; } }
-
-    .region-card {
-      background: var(--bg-obsidian);
-      border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--gold);
-      padding: 10px 12px;
-      border-radius: 3px;
-    }
-
-    .region-card h4 {
-      font-size: 0.82rem;
-      color: #ffffff;
+    /* HABIT TRACKER, NOTES & JOURNAL */
+    .habit-row {
       display: flex;
       justify-content: space-between;
-    }
-
-    .region-card p {
-      font-size: 0.73rem;
-      color: var(--platinum);
-      margin-top: 3px;
-    }
-
-    /* CHECKLIST */
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      background: #12151b;
-      border-radius: 3px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-bright));
-      transition: width 0.3s ease;
-    }
-
-    .protocol-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .proto-item {
-      display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 11px 14px;
-      background: var(--bg-obsidian);
-      border: 1px solid var(--border-subtle);
+      gap: 10px;
+      padding: 10px 13px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hud);
       border-radius: 4px;
       cursor: pointer;
       user-select: none;
-      transition: all 0.2s ease;
     }
 
-    .proto-item:hover {
-      border-color: rgba(201, 162, 85, 0.35);
-      background: #0d1015;
+    .habit-row.done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.06);
     }
 
-    .proto-item.done {
-      background: rgba(16, 185, 129, 0.05);
-      border-color: rgba(16, 185, 129, 0.32);
+    .habit-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .proto-item.done .proto-name {
-      text-decoration: line-through;
-      color: var(--slate);
-    }
-
-    .proto-box {
+    .check-box {
       width: 17px;
       height: 17px;
       border: 1.5px solid var(--gold);
@@ -599,41 +512,153 @@
       flex-shrink: 0;
     }
 
-    .proto-item.done .proto-box {
+    .habit-row.done .check-box {
       background: var(--gold);
     }
 
-    .proto-item.done .proto-box::after {
+    .habit-row.done .check-box::after {
       content: "✓";
-      color: #000000;
+      color: #000;
       font-size: 11px;
       font-weight: 700;
     }
 
-    .proto-name {
-      font-size: 0.86rem;
+    .habit-row.done .h-title {
+      text-decoration: line-through;
+      color: var(--slate);
+    }
+
+    .h-title {
+      font-size: 0.88rem;
       font-weight: 700;
       color: #ffffff;
     }
 
-    .proto-desc {
+    .h-meta {
       font-size: 0.74rem;
       color: var(--platinum);
     }
 
-    .seal-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .streak-pill {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-bright);
+      white-space: nowrap;
     }
 
-    .seal-row {
+    .input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"], textarea, select {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hud);
+      border-radius: 4px;
+      color: var(--titanium);
       padding: 9px 12px;
-      background: rgba(200, 40, 40, 0.05);
-      border-left: 3px solid var(--crimson);
-      border-radius: 2px;
-      font-size: 0.78rem;
-      color: #fecaca;
+      font-size: 0.86rem;
+      outline: none;
+      width: 100%;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--cyan);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .entry-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .entry-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hud);
+      border-radius: 4px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--cyan);
+    }
+
+    .entry-text {
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      white-space: pre-line;
+    }
+
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: var(--slate);
+      font-size: 0.72rem;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .del-btn:hover {
+      color: var(--crimson);
+    }
+
+    /* INTERACTIVE FOCUS & TRADE/FRAME CALCULATOR */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 1060px) { .tool-grid { grid-template-columns: 1fr; } }
+
+    .tool-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-hud);
+      border-radius: 5px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tool-box h3 {
+      font-size: 0.92rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+    }
+
+    .timer-readout {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 2px;
+    }
+
+    .calc-out {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--gold-bright);
     }
 
     footer {
@@ -642,772 +667,701 @@
       color: var(--slate);
       letter-spacing: 2px;
       text-transform: uppercase;
-      padding-top: 18px;
-      border-top: 1px solid var(--border-subtle);
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hud);
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="shell">
 
-    <!-- SOVEREIGN HEADER -->
-    <header class="sovereign-header">
-      <div class="header-top">
-        <div class="brand-block">
-          <div class="moniker-tag">◈ RION MAJESTY • 007 SOVEREIGN COMMAND</div>
-          <h1>SAMRAJYA // 007 PROTOCOL</h1>
-          <div class="subtitle">EMPR Exports • Arvan Energy Parseh • Bhubaneshwar — Amol Axis</div>
+    <!-- FUTURISTIC SOVEREIGN HEADER -->
+    <header class="hud-header">
+      <div class="hud-top">
+        <div>
+          <div class="hud-kicker">◈ 007 FUTURISTIC COMMAND • AKHAND BRAHMACHARYA 365-DAY ENGINE</div>
+          <h1 class="hud-title">SAMRAJYA // AKHAND MATRIX</h1>
+          <div class="hud-sub">Start Anchor: 04 Dec 2026 • 05:05 AM IST • 1-Year Sovereign Trajectory</div>
         </div>
-        <div class="live-clock-box">
-          <div class="ist-time" id="liveIstClock">--:--:-- IST</div>
-          <div class="ist-date" id="liveIstDate">Friday, 04 Dec 2026</div>
+        <div class="clock-panel">
+          <div class="time" id="istClock">--:--:-- IST</div>
+          <div class="date" id="istDate">Friday, 04 Dec 2026</div>
         </div>
       </div>
 
-      <div class="badge-strip">
-        <span class="pill gold">Venus Direct in Libra → Swati</span>
-        <span class="pill cyan">Mercury Entering Anuradha</span>
-        <span class="pill violet">Dopamine & Receptor Detox</span>
-        <span class="pill emerald">CIF Sulfur & Bitumen Desk</span>
-        <span class="pill crimson">Air Gap & Frame Enforced</span>
+      <div class="tag-row">
+        <span class="tag gold">365-Day Akhand Brahmacharya</span>
+        <span class="tag cyan">Anchored 04 Dec 2026 • 05:05 AM</span>
+        <span class="tag emerald">Live Habit, Notes & Journal OS</span>
+        <span class="tag violet">Rotating Daily Top Post & Articles</span>
+        <span class="tag gold">Libra / Swati × Chitra Telemetry</span>
       </div>
     </header>
 
-    <!-- KPI ROW -->
-    <section class="kpi-row">
-      <div class="kpi-card">
-        <div class="label">Sovereign Retention Clock</div>
-        <div class="value gold" id="auto-streak-text">0.00 DAYS</div>
-        <div class="meta" id="auto-time-detail">Synchronizing with IST anchor...</div>
+    <!-- 4 LIVE TELEMETRY KPIs -->
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="k-label">Akhand Streak (Since 05:05 AM)</div>
+        <div class="k-val gold" id="akhandDaysVal">0.00 DAYS</div>
+        <div class="k-sub" id="akhandClockSub">00h 00m 00s elapsed</div>
       </div>
-      <div class="kpi-card">
-        <div class="label">Commercial Mandate</div>
-        <div class="value">$1,000,000+</div>
-        <div class="meta">CIF Sulfur, Urea N46 & Bitumen Execution</div>
+      <div class="kpi">
+        <div class="k-label">1-Year (365-Day) Completion</div>
+        <div class="k-val cyan" id="yearPctVal">0.00%</div>
+        <div class="k-sub" id="daysRemainingVal">365 days remaining to 04 Dec 2027</div>
       </div>
-      <div class="kpi-card">
-        <div class="label">Biological Ojas Potency</div>
-        <div class="value gold" id="ojas-metric-val">10%</div>
-        <div class="meta">Shukra Distillation & Calm Composure</div>
+      <div class="kpi">
+        <div class="k-label">Daily Habits Completed</div>
+        <div class="k-val emerald" id="habitsRatioVal">0 / 6</div>
+        <div class="k-sub" id="habitsStreakSummary">Live local persistence active</div>
       </div>
-      <div class="kpi-card">
-        <div class="label">D2 Receptor Re-Sensitization</div>
-        <div class="value violet" id="dopamine-metric-val">8%</div>
-        <div class="meta">Zero Noise, Zero Reels, High Executive Will</div>
-      </div>
-    </section>
-
-    <!-- DAILY TOP POST & ROTATING DAILY ARTICLES -->
-    <section class="editorial-grid">
-      <div class="panel">
-        <div class="panel-head">
-          <span class="panel-title">◈ Top Post of the Day</span>
-          <div style="display:flex; gap:8px; align-items:center;">
-            <span class="pill gold" id="dailyRotationStamp">Auto-Rotates Every 24h</span>
-            <button class="btn-lux" id="cycleEditionBtn" title="Preview next daily edition">Next Edition</button>
-          </div>
-        </div>
-
-        <div class="top-post-feature" id="topPostBox">
-          <div class="kicker" id="topPostKicker">Sovereign Dispatch • 04 Dec 2026</div>
-          <h2 id="topPostTitle">Loading Sovereign Dispatch...</h2>
-          <p id="topPostBody"></p>
-          <div class="quote-line" id="topPostQuote"></div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <span class="panel-title">✦ Daily Top Articles (Rotating 24h)</span>
-          <span class="pill cyan" id="articleDayTag">Edition #01</span>
-        </div>
-        <div class="article-stack" id="dailyArticlesList"></div>
+      <div class="kpi">
+        <div class="k-label">Current Akhand Phase</div>
+        <div class="k-val gold" id="currentPhaseTitle">Q1: Foundation</div>
+        <div class="k-sub" id="currentPhaseSub">Days 1–90 • Discipline & Frame</div>
       </div>
     </section>
 
-    <!-- ASTROLOGICAL CHARTS & CURRENT TRANSITS -->
-    <section class="astro-section-grid">
+    <!-- 1-YEAR AKHAND BRAHMACHARYA TIMELINE -->
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">⏳ 1-Year Akhand Brahmacharya Timeline (04 Dec 2026 → 04 Dec 2027)</span>
+        <span class="tag cyan" id="targetCompletionTag">Target Seal: 04 Dec 2027 • 05:05 AM IST</span>
+      </div>
+      <div class="timeline-track-wrap">
+        <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--platinum);">
+          <span>Start: 04 Dec 2026 (05:05 AM)</span>
+          <span id="yearProgressLabel" style="color:var(--gold-bright);">0.0% of 365 Days</span>
+          <span>1-Year Seal: 04 Dec 2027 (05:05 AM)</span>
+        </div>
+        <div class="year-progress-bar">
+          <div class="year-progress-fill" id="yearProgressBar"></div>
+        </div>
+
+        <div class="milestone-grid" id="akhandMilestonesGrid"></div>
+      </div>
+    </section>
+
+    <!-- DAILY ROTATING TOP POST & TOP ARTICLES -->
+    <section class="grid-2">
       <div class="panel">
-        <div class="panel-head">
+        <div class="panel-header">
+          <span class="panel-title">◈ Top Post of the Day (24h Auto-Rotation)</span>
+          <button class="btn" id="nextEditionBtn">Cycle Daily Edition</button>
+        </div>
+        <div class="top-post-box">
+          <div class="kicker" id="postKicker">Day 1 • Akhand Initiation</div>
+          <h2 id="postTitle">Loading...</h2>
+          <p id="postBody"></p>
+          <blockquote id="postQuote"></blockquote>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">✦ Top Articles Today (Changing Daily)</span>
+          <span class="tag gold" id="editionBadge">Edition #01</span>
+        </div>
+        <div class="article-list" id="dailyArticlesContainer"></div>
+      </div>
+    </section>
+
+    <!-- ASTROLOGICAL CHARTS & TRANSITS -->
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-header">
           <span class="panel-title">☉ Current Astrological Charts & Wheel</span>
-          <div class="chart-tabs">
-            <button class="tab-btn active" data-chart="transit" onclick="switchAstroChart('transit', this)">Dec 4 Transit</button>
-            <button class="tab-btn" data-chart="rion" onclick="switchAstroChart('rion', this)">Rion Natal (Swati)</button>
-            <button class="tab-btn" data-chart="synastry" onclick="switchAstroChart('synastry', this)">Rion × Momo Axis</button>
+          <div class="tab-bar">
+            <button class="tab active" data-mode="transit" onclick="setAstroMode('transit', this)">Dec 4 Transit</button>
+            <button class="tab" data-mode="rion" onclick="setAstroMode('rion', this)">Rion Swati</button>
+            <button class="tab" data-mode="synastry" onclick="setAstroMode('synastry', this)">Rion × Momo</button>
           </div>
         </div>
-
-        <div class="wheel-frame">
-          <svg id="astroWheelSvg" viewBox="0 0 360 360" style="width:100%; max-width:340px; height:auto;">
-            <circle cx="180" cy="180" r="162" fill="#07090d" stroke="#c9a255" stroke-width="1.5" stroke-opacity="0.65"/>
-            <circle cx="180" cy="180" r="126" fill="none" stroke="#242936" stroke-width="1"/>
-            <circle cx="180" cy="180" r="82" fill="rgba(201,162,85,0.04)" stroke="#c9a255" stroke-width="1" stroke-dasharray="3,3"/>
-            <circle cx="180" cy="180" r="36" fill="#0a0d12" stroke="#18b8d4" stroke-width="1"/>
-            <g id="wheelSpokes"></g>
-            <g id="wheelPlanets"></g>
-            <text x="180" y="176" fill="#e3c27d" font-size="10" text-anchor="middle" font-weight="bold" id="wheelCenterTitle">TRANSIT</text>
-            <text x="180" y="191" fill="#9ca3af" font-size="8.5" text-anchor="middle" id="wheelCenterSub">04 DEC 2026</text>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:10px; background:var(--bg-panel); padding:16px; border-radius:5px; border:1px solid var(--border-hud);">
+          <svg id="astroSvg" viewBox="0 0 340 340" style="width:100%; max-width:310px; height:auto;">
+            <circle cx="170" cy="170" r="152" fill="#070a10" stroke="#d4af37" stroke-width="1.5" stroke-opacity="0.7"/>
+            <circle cx="170" cy="170" r="118" fill="none" stroke="#1e293b" stroke-width="1"/>
+            <circle cx="170" cy="170" r="76" fill="rgba(24,200,232,0.04)" stroke="#18c8e8" stroke-width="1" stroke-dasharray="3,3"/>
+            <circle cx="170" cy="170" r="34" fill="#0b101b" stroke="#d4af37" stroke-width="1"/>
+            <g id="svgSpokes"></g>
+            <g id="svgNodes"></g>
+            <text x="170" y="167" fill="#f3d678" font-size="9.5" text-anchor="middle" font-weight="bold" id="wheelCenter1">TRANSIT</text>
+            <text x="170" y="181" fill="#94a3b8" font-size="8" text-anchor="middle" id="wheelCenter2">04 DEC 2026</text>
           </svg>
-          <div style="font-size:0.78rem; color:var(--platinum); text-align:center;" id="chartSummaryCaption">
-            Venus direct in Libra moving toward Swati while Moon crosses Chitra toward Libra/Swati.
-          </div>
+          <p style="font-size:0.78rem; color:var(--platinum); text-align:center;" id="wheelCaption"></p>
         </div>
       </div>
 
       <div class="panel">
-        <div class="panel-head">
-          <span class="panel-title">☽ Sidereal Planetary & Axis Telemetry</span>
-          <span class="pill gold">Lahiri Sidereal</span>
+        <div class="panel-header">
+          <span class="panel-title">☽ Active Planetary & Axis Breakdown</span>
+          <span class="tag cyan">Sidereal / Lahiri</span>
         </div>
-        <div class="planet-matrix" id="astroMatrixGrid"></div>
+        <div class="astro-cards" id="astroCardsGrid"></div>
       </div>
     </section>
 
-    <!-- TELEMETRY, BRAIN RADAR & PROTOCOLS -->
-    <section class="main-grid">
-      <div class="span-7" style="display:flex; flex-direction:column; gap:20px;">
-
-        <!-- OJAS & SOVEREIGN LUCK GRAPH -->
-        <div class="panel">
-          <div class="panel-head">
-            <span class="panel-title">Real-Time Ojas & Sovereign Luck Telemetry</span>
-            <span class="pill gold" id="graph-sync-tag">AUTO-SYNCED</span>
-          </div>
-          <div class="chart-box">
-            <div class="legend-bar">
-              <div class="legend-chip"><span class="swatch" style="background:#c9a255;"></span><span>Biological Ojas (%)</span></div>
-              <div class="legend-chip"><span class="swatch" style="background:#18b8d4;"></span><span>Sovereign Luck / Bhagya (%)</span></div>
-              <div class="legend-chip" style="margin-left:auto;"><span id="live-marker-txt" style="color:var(--gold-bright);">● Live</span></div>
-            </div>
-            <svg id="recoverySvg" viewBox="0 0 600 230" style="width:100%; height:auto; display:block; overflow:visible;">
-              <defs>
-                <linearGradient id="ojasGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#c9a255" stop-opacity="0.26"/>
-                  <stop offset="100%" stop-color="#c9a255" stop-opacity="0.0"/>
-                </linearGradient>
-              </defs>
-              <line x1="45" y1="20" x2="580" y2="20" stroke="#1c2029" stroke-width="1"/>
-              <text x="36" y="24" fill="#6b7280" font-size="10" text-anchor="end">100%</text>
-              <line x1="45" y1="65" x2="580" y2="65" stroke="#151921" stroke-width="1"/>
-              <text x="36" y="69" fill="#6b7280" font-size="10" text-anchor="end">75%</text>
-              <line x1="45" y1="110" x2="580" y2="110" stroke="#151921" stroke-width="1"/>
-              <text x="36" y="114" fill="#6b7280" font-size="10" text-anchor="end">50%</text>
-              <line x1="45" y1="155" x2="580" y2="155" stroke="#151921" stroke-width="1"/>
-              <text x="36" y="159" fill="#6b7280" font-size="10" text-anchor="end">25%</text>
-              <line x1="45" y1="200" x2="580" y2="200" stroke="#1c2029" stroke-width="1"/>
-              <text x="36" y="204" fill="#6b7280" font-size="10" text-anchor="end">0%</text>
-
-              <text x="45" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D0</text>
-              <text x="112" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D5</text>
-              <text x="179" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D10</text>
-              <text x="246" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D15</text>
-              <text x="313" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D20</text>
-              <text x="379" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D25</text>
-              <text x="446" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D30</text>
-              <text x="513" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D35</text>
-              <text x="580" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D40</text>
-
-              <path id="ojasAreaPath" fill="url(#ojasGlow)" d=""/>
-              <path id="ojasLinePath" fill="none" stroke="#c9a255" stroke-width="2.5" d=""/>
-              <path id="luckLinePath" fill="none" stroke="#18b8d4" stroke-width="2" stroke-dasharray="5,4" d=""/>
-              <line id="liveTimeLine" x1="45" y1="20" x2="45" y2="200" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="2,2"/>
-              <circle id="liveOjasDot" cx="45" cy="182" r="5" fill="#c9a255" stroke="#000" stroke-width="1.5"/>
-              <circle id="liveLuckDot" cx="45" cy="173" r="5" fill="#18b8d4" stroke="#000" stroke-width="1.5"/>
-            </svg>
+    <!-- LIVE HABIT TRACKER, QUICK NOTES & SOVEREIGN JOURNAL -->
+    <section class="grid-2">
+      <!-- HABIT TRACKER -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">✓ Live Habit Tracker</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" onclick="resetHabits()">Reset Day</button>
           </div>
         </div>
-
-        <!-- DOPAMINE DETOX GRAPH -->
-        <div class="panel">
-          <div class="panel-head">
-            <span class="panel-title">Dopamine Receptor & Executive PFC Telemetry</span>
-            <span class="pill violet" id="dopamine-sync-tag">LIVE DETOX</span>
-          </div>
-          <div class="chart-box">
-            <div class="legend-bar">
-              <div class="legend-chip"><span class="swatch" style="background:#a855f7;"></span><span>D2 Receptor Up-Regulation (%)</span></div>
-              <div class="legend-chip"><span class="swatch" style="background:#10b981;"></span><span>PFC Executive Control (%)</span></div>
-              <div class="legend-chip" style="margin-left:auto;"><span id="live-dopamine-marker-txt" style="color:#d8b4fe;">● Active</span></div>
-            </div>
-            <svg id="dopamineSvg" viewBox="0 0 600 230" style="width:100%; height:auto; display:block; overflow:visible;">
-              <defs>
-                <linearGradient id="dopamineGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#a855f7" stop-opacity="0.24"/>
-                  <stop offset="100%" stop-color="#a855f7" stop-opacity="0.0"/>
-                </linearGradient>
-              </defs>
-              <line x1="45" y1="20" x2="580" y2="20" stroke="#1c2029" stroke-width="1"/>
-              <text x="36" y="24" fill="#6b7280" font-size="10" text-anchor="end">100%</text>
-              <line x1="45" y1="65" x2="580" y2="65" stroke="#151921" stroke-width="1"/>
-              <text x="36" y="69" fill="#6b7280" font-size="10" text-anchor="end">75%</text>
-              <line x1="45" y1="110" x2="580" y2="110" stroke="#151921" stroke-width="1"/>
-              <text x="36" y="114" fill="#6b7280" font-size="10" text-anchor="end">50%</text>
-              <line x1="45" y1="155" x2="580" y2="155" stroke="#151921" stroke-width="1"/>
-              <text x="36" y="159" fill="#6b7280" font-size="10" text-anchor="end">25%</text>
-              <line x1="45" y1="200" x2="580" y2="200" stroke="#1c2029" stroke-width="1"/>
-              <text x="36" y="204" fill="#6b7280" font-size="10" text-anchor="end">0%</text>
-
-              <text x="45" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D0</text>
-              <text x="112" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D5</text>
-              <text x="179" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D10</text>
-              <text x="246" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D15</text>
-              <text x="313" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D20</text>
-              <text x="379" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D25</text>
-              <text x="446" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D30</text>
-              <text x="513" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D35</text>
-              <text x="580" y="220" fill="#6b7280" font-size="10" text-anchor="middle">D40</text>
-
-              <path id="dopamineAreaPath" fill="url(#dopamineGlow)" d=""/>
-              <path id="dopamineLinePath" fill="none" stroke="#a855f7" stroke-width="2.5" d=""/>
-              <path id="pfcLinePath" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="5,4" d=""/>
-              <line id="liveDopamineTimeLine" x1="45" y1="20" x2="45" y2="200" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-dasharray="2,2"/>
-              <circle id="liveDopamineDot" cx="45" cy="185" r="5" fill="#a855f7" stroke="#000" stroke-width="1.5"/>
-              <circle id="livePfcDot" cx="45" cy="180" r="5" fill="#10b981" stroke="#000" stroke-width="1.5"/>
-            </svg>
-          </div>
+        <div class="input-row">
+          <input type="text" id="newHabitInput" placeholder="Add custom daily habit (e.g., 100m sprints, warm ginger water)..." />
+          <button class="btn cyan-btn" onclick="addHabit()">+ Add Habit</button>
         </div>
-
-        <!-- NEURO-BIOLOGICAL RADAR -->
-        <div class="panel">
-          <div class="panel-head">
-            <span class="panel-title">Neuro-Biological Healing Radar</span>
-            <span class="pill cyan" id="brain-stage-pill">Phase 1: Stabilization</span>
-          </div>
-          <div class="brain-phases">
-            <div class="phase-box" id="stage-card-1">
-              <div class="ph-title">DAYS 1 – 10</div>
-              <div class="ph-copy">Acute withdrawal, Vata calming, vagus tone & baseline sleep reset.</div>
-            </div>
-            <div class="phase-box" id="stage-card-2">
-              <div class="ph-title">DAYS 11 – 25</div>
-              <div class="ph-copy">D2 receptor up-regulation, steady focus & emotional poise.</div>
-            </div>
-            <div class="phase-box" id="stage-card-3">
-              <div class="ph-title">DAYS 26 – 40+</div>
-              <div class="ph-copy">Executive PFC clarity, Ojas synthesis & sovereign command.</div>
-            </div>
-          </div>
-          <div class="brain-visual">
-            <svg id="brainSvg" width="320" height="190" viewBox="0 0 320 190">
-              <path d="M 60 115 C 50 68, 100 18, 170 18 C 240 18, 280 58, 270 115 C 260 145, 230 165, 190 165 C 180 180, 170 190, 160 190 C 150 190, 140 180, 135 165 C 90 165, 70 145, 60 115 Z"
-                    fill="#080a0f" stroke="#222834" stroke-width="2"/>
-              <path id="partPFC" d="M 62 100 C 55 58, 100 22, 140 22 L 140 105 C 110 110, 80 115, 62 100 Z"
-                    fill="rgba(24, 184, 212, 0.16)" stroke="#18b8d4" stroke-width="1.5"/>
-              <text x="76" y="68" fill="#18b8d4" font-size="8.5" font-weight="bold">PFC (COMPOSURE)</text>
-
-              <circle id="partStriatum" cx="170" cy="92" r="23"
-                      fill="rgba(201, 162, 85, 0.2)" stroke="#c9a255" stroke-width="1.5"/>
-              <text x="146" y="95" fill="#e3c27d" font-size="8">D2 RECEPTORS</text>
-
-              <circle id="partAmygdala" cx="150" cy="130" r="13"
-                      fill="rgba(200, 40, 40, 0.2)" stroke="#c82828" stroke-width="1.5"/>
-              <text x="131" y="150" fill="#fca5a5" font-size="8">AMYGDALA</text>
-
-              <path id="partHippocampus" d="M 180 112 Q 220 122 210 140 Q 185 135 180 112 Z"
-                    fill="rgba(16, 185, 129, 0.2)" stroke="#10b981" stroke-width="1.5"/>
-              <text x="195" y="126" fill="#6ee7b7" font-size="8">HIPPOCAMPUS</text>
-            </svg>
-
-            <div class="region-grid">
-              <div class="region-card" style="border-color:var(--cyan);">
-                <h4>Prefrontal Cortex <span id="stat-pfc">15%</span></h4>
-                <p>Governs calm restraint, non-reactivity, and long-horizon focus.</p>
-              </div>
-              <div class="region-card" style="border-color:var(--gold);">
-                <h4>Nucleus Accumbens / D2 <span id="stat-d2">8%</span></h4>
-                <p>Restores natural reward baseline without cheap digital spikes.</p>
-              </div>
-              <div class="region-card" style="border-color:var(--crimson);">
-                <h4>Amygdala & Vata <span id="stat-amygdala">Calming</span></h4>
-                <p>Quiets over-analysis, sudden tension, and mental scatteredness.</p>
-              </div>
-              <div class="region-card" style="border-color:var(--emerald);">
-                <h4>Hippocampus / Clarity <span id="stat-majja">Sharp</span></h4>
-                <p>Supports contract precision, trade execution, and steady recall.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
+        <div id="habitsContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
 
-      <!-- RIGHT COLUMN: DAILY PROTOCOLS & PERIMETER SEALS -->
-      <div class="span-5" style="display:flex; flex-direction:column; gap:20px;">
+      <!-- QUICK NOTES & JOURNAL -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">✎ Live Notes & Sovereign Journal</span>
+          <span class="tag violet" id="journalCountBadge">0 Entries</span>
+        </div>
+        <div class="input-row">
+          <select id="entryTypeSelect" style="max-width:165px;">
+            <option value="Journal">Journal Entry</option>
+            <option value="Note">Quick Note</option>
+            <option value="Deal / Trade">Trade / LOI Note</option>
+            <option value="Frame Log">Frame & Calm Log</option>
+          </select>
+          <input type="text" id="entryTitleInput" placeholder="Title or tag (optional)..." />
+        </div>
+        <textarea id="entryBodyInput" placeholder="Write your reflection, insight, note, or daily log..."></textarea>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button class="btn cyan-btn" onclick="saveJournalEntry()">Save Entry</button>
+        </div>
+        <div class="entry-feed" id="journalFeed"></div>
+      </div>
+    </section>
 
-        <div class="panel">
-          <div class="panel-head">
-            <span class="panel-title">Daily Discipline Protocols</span>
-            <button class="btn-lux" onclick="resetDayChecklist()">Reset Today</button>
+    <!-- FUTURISTIC LIVE TOOLS: DEEP FOCUS TIMER, TRADE MARGIN & AKHAND TARGET CALCULATOR -->
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">⚡ Futuristic Live Command Tools</span>
+        <span class="tag emerald">Interactive Utilities</span>
+      </div>
+
+      <div class="tool-grid">
+        <!-- FOCUS TIMER -->
+        <div class="tool-box">
+          <h3>Deep Execution Timer</h3>
+          <div class="timer-readout" id="focusDisplay">45:00</div>
+          <div class="input-row">
+            <button class="btn cyan-btn" onclick="startFocusTimer()">Start</button>
+            <button class="btn" onclick="pauseFocusTimer()">Pause</button>
+            <button class="btn" onclick="resetFocusTimer(45)">45m</button>
+            <button class="btn" onclick="resetFocusTimer(90)">90m</button>
           </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progress-bar-fill"></div>
-          </div>
-          <div class="protocol-list" id="dailyProtocolsList"></div>
+          <div style="font-size:0.76rem; color:var(--platinum);">Lock attention onto trade specs, reading, or deep work without distractions.</div>
         </div>
 
-        <div class="panel">
-          <div class="panel-head">
-            <span class="panel-title" style="color:#fca5a5;">007 Perimeter Seals</span>
-            <span class="pill crimson">Enforced</span>
+        <!-- COMMODITY COMMISSION / MARGIN CALCULATOR -->
+        <div class="tool-box">
+          <h3>Commodity Deal Estimator</h3>
+          <div class="input-row">
+            <input type="number" id="qtyInput" value="5000" placeholder="Volume (MT)" />
+            <input type="number" id="rateInput" value="7.50" step="0.10" placeholder="Rate / Margin ($/MT)" />
           </div>
-          <div class="seal-list">
-            <div class="seal-row">✖ ZERO Doomscrolling / Feed Spirals — Keep attention sovereign and intentional.</div>
-            <div class="seal-row">✖ ZERO Phone in Bed — Devices stay docked cleanly on the desk.</div>
-            <div class="seal-row">✖ ZERO Carbonated Sodas or Junk Triggers — Favor warm water & clean whole foods.</div>
-            <div class="seal-row">✖ ZERO Reactive Chasing — Let calm presence and steady action lead.</div>
-            <div class="seal-row">✖ ZERO Disrespect to Household & Cultural Rhythm — Keep space clean and composed.</div>
-          </div>
+          <button class="btn" onclick="calcDeal()">Calculate Gross Value</button>
+          <div class="calc-out" id="dealOutput">Gross Estimate: $37,500.00</div>
         </div>
 
+        <!-- AKHAND MILESTONE SIMULATOR -->
+        <div class="tool-box">
+          <h3>Akhand Milestone Checker</h3>
+          <div class="input-row">
+            <input type="number" id="targetDayInput" value="90" min="1" max="365" placeholder="Target Day (1–365)" />
+            <button class="btn cyan-btn" onclick="calcMilestoneDate()">Check Date</button>
+          </div>
+          <div class="calc-out" id="milestoneOutput">Day 90 Reached: 04 Mar 2027 (05:05 AM IST)</div>
+        </div>
       </div>
     </section>
 
     <footer>
-      RION MAJESTY • 007 SOVEREIGN COMMAND • DAILY ROTATING DISPATCH & SIDEREAL TELEMETRY
+      SAMRAJYA AKHAND MATRIX • ANCHORED 04 DEC 2026 AT 05:05 AM IST • 365-DAY SOVEREIGN BUILD
     </footer>
 
   </div>
 
   <script>
-    const ANCHOR_START_MS = new Date('2026-11-06T12:00:00+05:30').getTime();
-    const KEY_TODAY_TASKS = 'rion_007_tasks_v4';
-    let todayTasks = JSON.parse(localStorage.getItem(KEY_TODAY_TASKS)) || {};
-    let editionOffset = 0;
-    let activeChartMode = 'transit';
+    // ANCHORED TO TODAY: 04 DEC 2026, 05:05:00 AM IST (+05:30)
+    const START_ANCHOR_MS = new Date('2026-12-04T05:05:00+05:30').getTime();
+    const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 
-    // DAILY ROTATING TOP POSTS & TOP ARTICLES (Changes automatically every 24h)
+    const HABITS_KEY = 'rion_akhand_habits_v1';
+    const JOURNAL_KEY = 'rion_akhand_journal_v1';
+
+    const defaultHabits = [
+      { id: 'h1', title: '05:05 AM Akhand Anchor & Warm Water', meta: 'Morning composure & hydration', streak: 1, done: true },
+      { id: 'h2', title: 'Cold Shower & Clean Grooming', meta: 'Crisp nervous system reset', streak: 1, done: false },
+      { id: 'h3', title: 'Strength / Calisthenics / Sprint Session', meta: 'Physical grounding & focus', streak: 1, done: false },
+      { id: 'h4', title: 'Desk Air Gap (No Bed/Room Scrolling)', meta: 'Protected attention perimeter', streak: 1, done: false },
+      { id: 'h5', title: 'EMPR Exports & Arvan Energy Parseh Execution', meta: 'Structured trade & deal progress', streak: 1, done: false },
+      { id: 'h6', title: 'Calm, Unhurried Relational Frame', meta: 'Warmth without over-analysis', streak: 1, done: false }
+    ];
+
+    let habits = JSON.parse(localStorage.getItem(HABITS_KEY)) || defaultHabits;
+    let journalEntries = JSON.parse(localStorage.getItem(JOURNAL_KEY)) || [
+      {
+        id: 'init-1',
+        type: 'Journal',
+        title: 'Akhand 1-Year Launch — 05:05 AM IST',
+        body: 'Reset the clock at 05:05 AM on December 4, 2026. Committing to a 365-day arc of steady calm, clean habits, sharp trade execution, and grounded warmth.',
+        timestamp: '04 Dec 2026, 05:05 AM IST'
+      }
+    ];
+
+    const milestones = [
+      { day: 30, tag: 'Day 30 • Month 1', title: 'Baseline Lock', desc: 'Establish unshakeable morning discipline, warm hydration, and calm emotional baseline.' },
+      { day: 90, tag: 'Day 90 • Quarter 1', title: 'Momentum & Clarity', desc: 'Sustained mental clarity, clean habits, and consistent commercial execution.' },
+      { day: 180, tag: 'Day 180 • Half-Year', title: 'Sovereign Standard', desc: 'Deep composure under pressure, sharp intuition, and compounding real-world results.' },
+      { day: 365, tag: 'Day 365 • Full Year', title: 'Akhand Seal', desc: 'Full 365-day cycle completed from 04 Dec 2026 (05:05 AM) to 04 Dec 2027 (05:05 AM).' }
+    ];
+
     const dailyEditions = [
       {
-        tag: 'Edition #01 • Venus in Libra',
-        topPost: {
-          kicker: 'Top Sovereign Post • Magnetism Through Composure',
-          title: 'Why Unhurried Calm Outperforms Loud Pursuit Every Single Time',
-          body: 'When your center stays steady and unbothered, warmth does not need to be forced or chased. Today’s Venus-in-Libra flow rewards poise, playful ease, and disciplined execution across EMPR Exports and Arvan Energy Parseh.',
-          quote: '“Lead with calm certainty; let your presence set the standard without ever begging for proof.”'
-        },
+        badge: 'Edition #01 • Venus Direct in Libra',
+        kicker: 'Top Sovereign Post • Day 1 Akhand Initiation',
+        title: 'Fresh Start at 05:05 AM: Quiet Strength Beats Loud Promises',
+        body: 'A new 365-day arc does not require drama—it requires calm repetition. Hold your center steady, let warmth flow naturally without chasing, and execute cleanly across EMPR Exports and Arvan Energy Parseh.',
+        quote: '“The strongest presence in any room is the one that never feels rushed to prove itself.”',
         articles: [
-          { cat: 'Relationship Polarity', title: 'Holding Frame When Playful Banter Turns Into a Test', summary: 'Brush off minor jabs with warm, unshakeable ease rather than debating or over-analyzing tone.' },
-          { cat: 'Commodity Execution', title: 'Clean Documentation & Calm Negotiation in Physical Trade', summary: 'Verify specs, timelines, and counterparties methodically while keeping emotions out of numbers.' },
-          { cat: 'Vitality & Reset', title: 'Pre-Dawn Cold Reset & Post-Release Equilibrium', summary: 'Hydrate with warm water, train cleanly, and let energy rebuild naturally without guilt spirals.' }
+          { cat: 'Akhand Discipline', title: 'Building a 365-Day Streak Without All-or-Nothing Traps', summary: 'Focus on today’s clean execution rather than worrying about 300 days ahead.' },
+          { cat: 'Relationship Poise', title: 'Keeping Playful Banter Light When Moods Shift', summary: 'Respond to teasing or quiet moments with relaxed warmth instead of over-analyzing.' },
+          { cat: 'Trade Execution', title: 'Clarity, Verification & Calm Follow-Through in Deals', summary: 'Keep specifications, timelines, and communication crisp and unemotional.' }
         ]
       },
       {
-        tag: 'Edition #02 • Chitra & Swati Axis',
-        topPost: {
-          kicker: 'Top Sovereign Post • Precision & Attraction',
-          title: 'Two Pillars of High-Value Presence: Sharp Craftsmanship and Soft Warmth',
-          body: 'Strength without warmth feels rigid; warmth without backbone feels fragile. Balancing decisive trade leadership with genuine affection keeps connection magnetic and sustainable.',
-          quote: '“True authority never raises its voice when its standard is already clear.”'
-        },
+        badge: 'Edition #02 • Chitra & Swati Axis',
+        kicker: 'Top Sovereign Post • Poise & Magnetism',
+        title: 'Balance Between Decisive Drive and Soft Warmth',
+        body: 'Sharpness without warmth feels cold; affection without backbone feels fragile. Carrying steady leadership in your work while staying affectionate and light in love creates natural magnetism.',
+        quote: '“Calm confidence makes space for genuine closeness.”',
         articles: [
-          { cat: 'Strategic Focus', title: 'Cutting Noise Before It Becomes Mental Fatigue', summary: 'Close open mental tabs early so your best hours go to high-leverage deals and deep work.' },
-          { cat: 'Cross-Border Harmony', title: 'Bridging Cultures With Poise, Humor & Respect', summary: 'Small thoughtful touches and steady consistency matter far more than dramatic promises.' },
-          { cat: 'Physical Discipline', title: 'Sprints, Calisthenics & Clean Recovery Rhythm', summary: 'Use short, high-intent physical sessions to clear excess tension and sharpen focus.' }
+          { cat: 'Focus Architecture', title: 'Protecting Your Peak Hours From Digital Noise', summary: 'Keep devices out of bed and treat deep work blocks as non-negotiable.' },
+          { cat: 'Cross-Border Vision', title: 'Operating With Precision Across Markets & Cultures', summary: 'Patience and clear structure win trust across long-distance partnerships.' },
+          { cat: 'Vitality', title: 'Warm Water, Clean Fuel & Physical Conditioning', summary: 'Simple daily routines keep energy stable from morning through night.' }
         ]
       },
       {
-        tag: 'Edition #03 • Mercury in Anuradha',
-        topPost: {
-          kicker: 'Top Sovereign Post • Quiet Leverage',
-          title: 'Move in Silence Until the Structure Is Ready to Stand',
-          body: 'Anuradha rewards quiet depth, loyalty, and disciplined follow-through. Keep your plans sharp, speak only what adds value, and let completed work do the talking.',
-          quote: '“Silence is not absence—it is concentrated power waiting for the right move.”'
-        },
+        badge: 'Edition #03 • Mercury in Anuradha',
+        kicker: 'Top Sovereign Post • Strategic Depth',
+        title: 'Let Completed Work Speak Louder Than Speculation',
+        body: 'Mental noise drains energy faster than hard physical work. Keep your plans disciplined, verify details carefully, and stay grounded in what is actually happening.',
+        quote: '“Clarity comes from stillness, not from running every scenario in your head.”',
         articles: [
-          { cat: 'Dealcraft', title: 'Structuring Clear Terms Before Celebrating Momentum', summary: 'Double-check every clause, specification, and counterparty detail before locking commitments.' },
-          { cat: 'Inner Calm', title: 'Separating a Passing Mood From a Permanent Reality', summary: 'Give quiet hours or small friction room to breathe instead of inventing worst-case stories.' },
-          { cat: 'Daily Rituals', title: 'Warm Hydration, Clean Meals & Evening Wind-Down', summary: 'Simple repeatable habits keep both body and mind resilient across busy weeks.' }
-        ]
-      },
-      {
-        tag: 'Edition #04 • Sovereign Standard',
-        topPost: {
-          kicker: 'Top Sovereign Post • Long-Horizon Vision',
-          title: 'Build for Years, Not for a Single Afternoon’s Reaction',
-          body: 'High-value empires—in business, craft, and partnership—are built through steady repetition. Stay grounded when things move fast and unshaken when things move slow.',
-          quote: '“Consistency is the quiet signature of a man who knows where he is going.”'
-        },
-        articles: [
-          { cat: 'Leadership', title: 'Why Emotional Regulation Is Your Highest-ROI Skill', summary: 'Staying composed under pressure protects relationships, negotiations, and decision quality.' },
-          { cat: 'Digital Hygiene', title: 'Protecting Your Attention From Algorithmic Drift', summary: 'Guard your morning and evening windows so your own priorities come first.' },
-          { cat: 'Momentum', title: 'Turning Small Daily Wins Into Lasting Compounding', summary: 'One clean workout, one clear message, one verified step—compounded every day.' }
+          { cat: 'Emotional Mastery', title: 'How to Brush Off Pokes Without Losing Your Frame', summary: 'A calm, playful deflection keeps you in command of the tone.' },
+          { cat: 'Commercial Craft', title: 'Structuring Clean Agreements Before Moving Fast', summary: 'Double-check terms and counterparty readiness before celebrating.' },
+          { cat: 'Evening Reset', title: 'Closing the Day Cleanly for Restorative Sleep', summary: 'Log your notes, set tomorrow’s top priorities, and disconnect early.' }
         ]
       }
     ];
 
-    function getCurrentDayIndex() {
+    let editionShift = 0;
+    let currentAstroMode = 'transit';
+
+    function getEditionIndex() {
       const now = new Date();
-      const startOfYear = new Date(now.getFullYear(), 0, 0);
-      const diff = now - startOfYear;
-      const oneDay = 1000 * 60 * 60 * 24;
-      const dayOfYear = Math.floor(diff / oneDay);
-      return (dayOfYear + editionOffset) % dailyEditions.length;
+      const start = new Date(now.getFullYear(), 0, 0);
+      const dayOfYear = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+      return (dayOfYear + editionShift) % dailyEditions.length;
     }
 
-    function renderDailyEditorial() {
-      const idx = getCurrentDayIndex();
-      const ed = dailyEditions[idx];
+    function renderDailyContent() {
+      const ed = dailyEditions[getEditionIndex()];
+      document.getElementById('editionBadge').textContent = ed.badge;
+      document.getElementById('postKicker').textContent = ed.kicker;
+      document.getElementById('postTitle').textContent = ed.title;
+      document.getElementById('postBody').textContent = ed.body;
+      document.getElementById('postQuote').textContent = ed.quote;
 
-      document.getElementById('articleDayTag').innerText = ed.tag;
-      document.getElementById('topPostKicker').innerText = ed.topPost.kicker;
-      document.getElementById('topPostTitle').innerText = ed.topPost.title;
-      document.getElementById('topPostBody').innerText = ed.topPost.body;
-      document.getElementById('topPostQuote').innerText = ed.topPost.quote;
-
-      const listEl = document.getElementById('dailyArticlesList');
-      listEl.innerHTML = '';
-      ed.articles.forEach((a, i) => {
-        const card = document.createElement('div');
-        card.className = 'article-card';
-        card.innerHTML = `
-          <div class="art-meta"><span>0${i + 1} // ${a.cat}</span><span>TODAY'S TOP PICK</span></div>
+      const wrap = document.getElementById('dailyArticlesContainer');
+      wrap.innerHTML = '';
+      ed.articles.forEach((a, idx) => {
+        const div = document.createElement('div');
+        div.className = 'article-item';
+        div.innerHTML = `
+          <div class="meta"><span>ARTICLE 0${idx + 1} // ${a.cat}</span><span>TODAY'S TOP</span></div>
           <h3>${a.title}</h3>
           <p>${a.summary}</p>
         `;
-        listEl.appendChild(card);
+        wrap.appendChild(div);
       });
     }
 
-    document.getElementById('cycleEditionBtn').addEventListener('click', () => {
-      editionOffset = (editionOffset + 1) % dailyEditions.length;
-      renderDailyEditorial();
+    document.getElementById('nextEditionBtn').addEventListener('click', () => {
+      editionShift = (editionShift + 1) % dailyEditions.length;
+      renderDailyContent();
     });
 
-    // ASTROLOGICAL CHARTS & PLANETARY TELEMETRY
-    const astroModes = {
+    function renderMilestones(elapsedDays) {
+      const grid = document.getElementById('akhandMilestonesGrid');
+      grid.innerHTML = '';
+      milestones.forEach((m) => {
+        const targetDate = new Date(START_ANCHOR_MS + m.day * 24 * 60 * 60 * 1000);
+        const dateStr = targetDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+        const isCurrent = elapsedDays < m.day && (m.day === 30 || elapsedDays >= milestones[milestones.indexOf(m) - 1].day);
+        const card = document.createElement('div');
+        card.className = `milestone-card ${isCurrent ? 'active-stage' : ''}`;
+        card.innerHTML = `
+          <div class="m-tag">${m.tag}</div>
+          <div class="m-title">${m.title}</div>
+          <div class="m-date">Target: ${dateStr}</div>
+          <div class="m-desc">${m.desc}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    const astroCharts = {
       transit: {
-        centerTitle: 'TRANSIT',
-        centerSub: '04 DEC 2026',
-        caption: 'Venus direct in Libra moving toward Swati; Moon crossing Chitra toward Libra/Swati; Mercury entering Anuradha.',
-        wheelNodes: [
-          { label: 'Ve ♎', angle: 195, color: '#e3c27d' },
-          { label: 'Mo ♍→♎', angle: 175, color: '#18b8d4' },
-          { label: 'Me ♏', angle: 222, color: '#6ee7b7' },
-          { label: 'Ju/Ma ♌', angle: 132, color: '#f59e0b' },
-          { label: 'Sa ♓', angle: 342, color: '#9ca3af' },
-          { label: 'Ra/Ke 0°', angle: 300, color: '#d8b4fe' }
+        c1: 'TRANSIT',
+        c2: '04 DEC 2026',
+        caption: 'Venus direct in Libra toward Swati; Moon crossing Chitra toward Libra/Swati; Mercury entering Anuradha.',
+        nodes: [
+          { label: 'Ve ♎', deg: 194, color: '#f3d678' },
+          { label: 'Mo ♍→♎', deg: 176, color: '#18c8e8' },
+          { label: 'Me ♏', deg: 224, color: '#34d399' },
+          { label: 'Ju/Ma ♌', deg: 132, color: '#fbbf24' },
+          { label: 'Sa ♓', deg: 342, color: '#94a3b8' }
         ],
         cards: [
-          { name: 'Venus (Shukra)', sign: 'Direct in Libra (Chitra → Swati)', note: 'Supports warmth, charm, and natural relational ease across the Libra–Swati axis.' },
-          { name: 'Moon (Chandra)', sign: 'Virgo/Chitra → Libra/Swati', note: 'Starts practical and shifts smoothly toward balance, connection, and poise.' },
-          { name: 'Mercury (Budha)', sign: 'Entering Anuradha (Scorpio)', note: 'Sharpens strategic structuring, contract clarity, and calm subtext reading.' },
-          { name: 'Jupiter & Mars', sign: 'Direct in Leo (Magha)', note: 'Backs steady leadership, physical discipline, and unhurried confidence.' }
+          { title: 'Venus Direct (Libra)', sub: 'Chitra → Swati Arc', body: 'Supports natural warmth, charm, and relational ease.' },
+          { title: 'Moon Transit', sub: 'Virgo/Chitra → Libra/Swati', body: 'Moves from practical focus to balance and connection.' },
+          { title: 'Mercury in Anuradha', sub: 'Scorpio Navamsha/Nakshatra', body: 'Sharpens strategic structuring and calm perception.' },
+          { title: 'Jupiter & Mars (Leo)', sub: 'Direct Leadership', body: 'Backs steady confidence, discipline, and initiative.' }
         ]
       },
       rion: {
-        centerTitle: 'RION NATAL',
-        centerSub: '14 AUG 2002 • BBSR',
-        caption: 'Swati Moon in Libra anchors independence, balance, and sharp intellect alongside Leo/fire drive.',
-        wheelNodes: [
-          { label: 'Mo Swati ♎', angle: 190, color: '#e3c27d' },
-          { label: 'Su ♌', angle: 135, color: '#f59e0b' },
-          { label: 'Ve/Me', angle: 155, color: '#18b8d4' },
-          { label: 'Ju ♋', angle: 105, color: '#6ee7b7' },
-          { label: 'Sa ♉', angle: 45, color: '#9ca3af' },
-          { label: 'Ma/Ra/Ke', angle: 270, color: '#d8b4fe' }
+        c1: 'RION NATAL',
+        c2: '14 AUG 2002 • BBSR',
+        caption: 'Swati Moon in Libra anchors balance, adaptability, and independent command.',
+        nodes: [
+          { label: 'Swati Mo', deg: 191, color: '#f3d678' },
+          { label: 'Sun ♌', deg: 135, color: '#fbbf24' },
+          { label: 'Ve/Me', deg: 156, color: '#18c8e8' },
+          { label: 'Ju ♋', deg: 105, color: '#34d399' }
         ],
         cards: [
-          { name: 'Moon in Swati', sign: 'Libra Nakshatra (Air / Wind)', note: 'Core instinct for autonomy, adaptability, and composed poise under pressure.' },
-          { name: 'Sun & Fire Axis', sign: 'Leo / Sovereign Drive', note: 'Natural leadership, ambition, and desire to build independent enterprises.' },
-          { name: 'Jupiter Influence', sign: 'Institutional & Mentorship Arc', note: 'Supports long-term expansion, wisdom, and steady upward trajectory.' },
-          { name: 'Saturn Discipline', sign: 'Structure & Endurance', note: 'Rewards patient execution, accountability, and structured routines.' }
+          { title: 'Swati Moon (Libra)', sub: 'Core Instinct', body: 'Values poise, independence, and composed adaptability.' },
+          { title: 'Sun & Fire Drive', sub: 'Executive Vision', body: 'Drives enterprise building and decisive leadership.' },
+          { title: 'Jupiter Alignment', sub: 'Long-Range Growth', body: 'Supports expansion, mentorship, and steady progress.' },
+          { title: 'Saturn Structure', sub: 'Endurance & Craft', body: 'Rewards disciplined routines and consistent effort.' }
         ]
       },
       synastry: {
-        centerTitle: 'AXIS 09.03',
-        centerSub: 'RION × MOHADESE',
-        caption: 'Swati (~11° Libra) & Chitra (~3° Libra) sit side by side—blending airy independence with artistic magnetism.',
-        wheelNodes: [
-          { label: 'Swati (Rion)', angle: 191, color: '#e3c27d' },
-          { label: 'Chitra (Momo)', angle: 183, color: '#f472b6' },
-          { label: 'Tr Venus ♎', angle: 186, color: '#18b8d4' },
-          { label: 'Asc/7H Axis', angle: 15, color: '#6ee7b7' }
+        c1: 'RION × MOMO',
+        c2: 'SWATI × CHITRA AXIS',
+        caption: 'Swati (~11° Libra) and Chitra (~3° Libra) align on the Libra axis for playful warmth and attraction.',
+        nodes: [
+          { label: 'Swati', deg: 191, color: '#f3d678' },
+          { label: 'Chitra', deg: 183, color: '#f472b6' },
+          { label: 'Tr Venus', deg: 186, color: '#18c8e8' }
         ],
         cards: [
-          { name: 'Swati × Chitra Bond', sign: 'Libra Nakshatra Resonance', note: 'Strong mutual draw, appreciation for beauty, and playful chemistry.' },
-          { name: 'Communication & Wit', sign: 'Banter & Shared Vision', note: 'Light teasing and affectionate warmth thrive when neither over-analyzes.' },
-          { name: 'Growth & Pace', sign: 'Steady Unhurried Arc', note: 'Calm composure on your side creates space for natural closeness on hers.' },
-          { name: 'Shared Ventures', sign: 'Arvan Energy Parseh & Future', note: 'Combining vision with practical follow-through strengthens long-term alignment.' }
+          { title: 'Swati × Chitra Axis', sub: 'Libra Resonance', body: 'Natural chemistry, appreciation for beauty, and banter.' },
+          { title: 'Communication Flow', sub: 'Playful & Warm', body: 'Light teasing and affection thrive without over-analysis.' },
+          { title: 'Steady Pace', sub: 'Long-Distance Poise', body: 'Calm composure on your side keeps the dynamic grounded.' },
+          { title: 'Shared Horizon', sub: 'Arvan Energy Parseh', body: 'Aligning vision with practical steps builds lasting trust.' }
         ]
       }
     };
 
-    function renderAstroWheel(modeKey) {
-      const mode = astroModes[modeKey];
-      document.getElementById('wheelCenterTitle').textContent = mode.centerTitle;
-      document.getElementById('wheelCenterSub').textContent = mode.centerSub;
-      document.getElementById('chartSummaryCaption').textContent = mode.caption;
+    function renderAstroChart(modeKey) {
+      const m = astroCharts[modeKey];
+      document.getElementById('wheelCenter1').textContent = m.c1;
+      document.getElementById('wheelCenter2').textContent = m.c2;
+      document.getElementById('wheelCaption').textContent = m.caption;
 
-      const spokesGroup = document.getElementById('wheelSpokes');
-      const planetsGroup = document.getElementById('wheelPlanets');
-      spokesGroup.innerHTML = '';
-      planetsGroup.innerHTML = '';
+      const spokes = document.getElementById('svgSpokes');
+      const nodes = document.getElementById('svgNodes');
+      spokes.innerHTML = '';
+      nodes.innerHTML = '';
 
       for (let i = 0; i < 12; i++) {
-        const deg = i * 30;
-        const rad = (deg * Math.PI) / 180;
-        const x1 = 180 + Math.cos(rad) * 36;
-        const y1 = 180 + Math.sin(rad) * 36;
-        const x2 = 180 + Math.cos(rad) * 162;
-        const y2 = 180 + Math.sin(rad) * 162;
+        const rad = (i * 30 * Math.PI) / 180;
         const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line.setAttribute('x1', x1);
-        line.setAttribute('y1', y1);
-        line.setAttribute('x2', x2);
-        line.setAttribute('y2', y2);
-        line.setAttribute('stroke', '#1c212d');
+        line.setAttribute('x1', 170 + Math.cos(rad) * 34);
+        line.setAttribute('y1', 170 + Math.sin(rad) * 34);
+        line.setAttribute('x2', 170 + Math.cos(rad) * 152);
+        line.setAttribute('y2', 170 + Math.sin(rad) * 152);
+        line.setAttribute('stroke', '#1e293b');
         line.setAttribute('stroke-width', '1');
-        spokesGroup.appendChild(line);
+        spokes.appendChild(line);
       }
 
-      mode.wheelNodes.forEach((n) => {
-        const rad = (n.angle * Math.PI) / 180;
-        const px = 180 + Math.cos(rad) * 104;
-        const py = 180 + Math.sin(rad) * 104;
-
+      m.nodes.forEach((n) => {
+        const rad = (n.deg * Math.PI) / 180;
+        const px = 170 + Math.cos(rad) * 97;
+        const py = 170 + Math.sin(rad) * 97;
         const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         dot.setAttribute('cx', px);
         dot.setAttribute('cy', py);
-        dot.setAttribute('r', '5');
+        dot.setAttribute('r', '4.5');
         dot.setAttribute('fill', n.color);
-        planetsGroup.appendChild(dot);
+        nodes.appendChild(dot);
 
-        const lx = 180 + Math.cos(rad) * 144;
-        const ly = 180 + Math.sin(rad) * 144;
+        const lx = 170 + Math.cos(rad) * 135;
+        const ly = 170 + Math.sin(rad) * 135;
         const txt = document.createElementNS('http://www.w3.org/2000/svg', 'text');
         txt.setAttribute('x', lx);
         txt.setAttribute('y', ly + 3);
         txt.setAttribute('fill', n.color);
-        txt.setAttribute('font-size', '8.5');
+        txt.setAttribute('font-size', '8');
         txt.setAttribute('font-weight', 'bold');
         txt.setAttribute('text-anchor', 'middle');
         txt.textContent = n.label;
-        planetsGroup.appendChild(txt);
+        nodes.appendChild(txt);
       });
 
-      const grid = document.getElementById('astroMatrixGrid');
+      const grid = document.getElementById('astroCardsGrid');
       grid.innerHTML = '';
-      mode.cards.forEach((c) => {
-        const tile = document.createElement('div');
-        tile.className = 'planet-tile';
-        tile.innerHTML = `
-          <div class="p-name"><span>${c.name}</span></div>
-          <div class="p-sign">${c.sign}</div>
-          <div class="p-note">${c.note}</div>
+      m.cards.forEach((c) => {
+        const div = document.createElement('div');
+        div.className = 'astro-card';
+        div.innerHTML = `
+          <div class="title">${c.title}</div>
+          <div class="sub">${c.sub}</div>
+          <div class="body">${c.body}</div>
         `;
-        grid.appendChild(tile);
+        grid.appendChild(div);
       });
     }
 
-    function switchAstroChart(modeKey, btnEl) {
-      activeChartMode = modeKey;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      if (btnEl) btnEl.classList.add('active');
-      renderAstroWheel(modeKey);
+    function setAstroMode(modeKey, btn) {
+      currentAstroMode = modeKey;
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderAstroChart(modeKey);
     }
 
-    // DAILY PROTOCOLS
-    const dailyProtocols = [
-      { id: 'p1', title: '05:00 AM Grounded Wake & Hydration', desc: 'Fold sleeping mat, sip warm water, and step into the day unhurried.' },
-      { id: 'p2', title: 'Cold Hydrotherapy Reset', desc: 'Brief cool/cold water reset to sharpen alertness and composure.' },
-      { id: 'p3', title: 'Physical Conditioning & Sprints', desc: 'Calisthenics, dumbbells, or morning sprints to anchor focus.' },
-      { id: 'p4', title: 'Desk Air Gap Discipline', desc: 'Keep phone on desk during focused work; avoid bed/bathroom scrolling.' },
-      { id: 'p5', title: 'EMPR Exports & Arvan Execution', desc: 'Review trade specs, LOIs, and deliverables with calm precision.' },
-      { id: 'p6', title: 'Clean Nutrition & Warm Water', desc: 'Prioritize whole foods, warm water, and cultural harmony at home.' },
-      { id: 'p7', title: 'Steady Relational Presence', desc: 'Keep banter light, warm, and unforced without over-analyzing.' },
-      { id: 'p8', title: 'Evening Digital Boundary', desc: 'Wind down cleanly away from noisy feeds for deep restorative sleep.' }
-    ];
+    // HABITS
+    function renderHabits() {
+      localStorage.setItem(HABITS_KEY, JSON.stringify(habits));
+      const wrap = document.getElementById('habitsContainer');
+      wrap.innerHTML = '';
 
-    function calculateOjasPotency(days) {
-      if (days <= 0) return 10;
-      const curve = 1 / (1 + Math.exp(-0.16 * (days - 16)));
-      return Math.min(100, Math.round((10 + 90 * curve) * 10) / 10);
+      let doneCount = 0;
+      habits.forEach((h) => {
+        if (h.done) doneCount++;
+        const row = document.createElement('div');
+        row.className = `habit-row ${h.done ? 'done' : ''}`;
+        row.innerHTML = `
+          <div class="habit-left">
+            <div class="check-box"></div>
+            <div>
+              <div class="h-title">${h.title}</div>
+              <div class="h-meta">${h.meta}</div>
+            </div>
+          </div>
+          <span class="streak-pill">${h.streak || 1}d</span>
+        `;
+        row.addEventListener('click', () => {
+          h.done = !h.done;
+          if (h.done) h.streak = (h.streak || 0) + 1;
+          renderHabits();
+        });
+        wrap.appendChild(row);
+      });
+
+      document.getElementById('habitsRatioVal').textContent = `${doneCount} / ${habits.length}`;
+      const pct = habits.length ? Math.round((doneCount / habits.length) * 100) : 0;
+      document.getElementById('habitsStreakSummary').textContent = `${pct}% of today's habits completed`;
     }
 
-    function calculateLuckFactor(days) {
-      if (days <= 0) return 15;
-      const factor = 15 + (1.2 * days) + (0.02 * Math.pow(days, 2));
-      return Math.min(100, Math.round(factor * 10) / 10);
+    function addHabit() {
+      const input = document.getElementById('newHabitInput');
+      const val = input.value.trim();
+      if (!val) return;
+      habits.push({
+        id: 'h-' + Date.now(),
+        title: val,
+        meta: 'Custom Akhand habit',
+        streak: 1,
+        done: false
+      });
+      input.value = '';
+      renderHabits();
     }
 
-    function calculateDopamineReceptorDensity(days) {
-      if (days <= 0) return 8;
-      const curve = 1 / (1 + Math.exp(-0.18 * (days - 14)));
-      return Math.min(100, Math.round((8 + 92 * curve) * 10) / 10);
+    function resetHabits() {
+      habits = habits.map(h => ({ ...h, done: false }));
+      renderHabits();
     }
 
-    function calculatePfcExecutiveControl(days) {
-      if (days <= 0) return 12;
-      const factor = 12 + (1.4 * days) + (0.018 * Math.pow(days, 2));
-      return Math.min(100, Math.round(factor * 10) / 10);
+    // NOTES & JOURNAL
+    function renderJournal() {
+      localStorage.setItem(JOURNAL_KEY, JSON.stringify(journalEntries));
+      document.getElementById('journalCountBadge').textContent = `${journalEntries.length} ${journalEntries.length === 1 ? 'Entry' : 'Entries'}`;
+      const feed = document.getElementById('journalFeed');
+      feed.innerHTML = '';
+
+      journalEntries.forEach((e) => {
+        const card = document.createElement('div');
+        card.className = 'entry-card';
+        card.innerHTML = `
+          <div class="entry-top">
+            <span><strong>[${e.type}]</strong> ${e.title ? '• ' + e.title : ''}</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span>${e.timestamp}</span>
+              <button class="del-btn" onclick="deleteJournalEntry('${e.id}')">Delete</button>
+            </div>
+          </div>
+          <div class="entry-text">${e.body}</div>
+        `;
+        feed.appendChild(card);
+      });
     }
 
-    function mapX(day) {
-      const clamped = Math.max(0, Math.min(40, day));
-      return 45 + (clamped / 40) * (580 - 45);
-    }
+    function saveJournalEntry() {
+      const type = document.getElementById('entryTypeSelect').value;
+      const title = document.getElementById('entryTitleInput').value.trim();
+      const body = document.getElementById('entryBodyInput').value.trim();
+      if (!body) return;
 
-    function mapY(val) {
-      const clamped = Math.max(0, Math.min(100, val));
-      return 200 - (clamped / 100) * (200 - 20);
-    }
-
-    function drawNativeCurves() {
-      let ojasPoints = [], luckPoints = [], dopaPoints = [], pfcPoints = [];
-      for (let d = 0; d <= 40; d += 0.5) {
-        const x = mapX(d).toFixed(1);
-        ojasPoints.push(`${x},${mapY(calculateOjasPotency(d)).toFixed(1)}`);
-        luckPoints.push(`${x},${mapY(calculateLuckFactor(d)).toFixed(1)}`);
-        dopaPoints.push(`${x},${mapY(calculateDopamineReceptorDensity(d)).toFixed(1)}`);
-        pfcPoints.push(`${x},${mapY(calculatePfcExecutiveControl(d)).toFixed(1)}`);
-      }
-
-      const ojasD = 'M ' + ojasPoints.join(' L ');
-      const luckD = 'M ' + luckPoints.join(' L ');
-      document.getElementById('ojasLinePath').setAttribute('d', ojasD);
-      document.getElementById('luckLinePath').setAttribute('d', luckD);
-      document.getElementById('ojasAreaPath').setAttribute('d', ojasD + ' L 580,200 L 45,200 Z');
-
-      const dopaD = 'M ' + dopaPoints.join(' L ');
-      const pfcD = 'M ' + pfcPoints.join(' L ');
-      document.getElementById('dopamineLinePath').setAttribute('d', dopaD);
-      document.getElementById('pfcLinePath').setAttribute('d', pfcD);
-      document.getElementById('dopamineAreaPath').setAttribute('d', dopaD + ' L 580,200 L 45,200 Z');
-    }
-
-    function updateLiveTelemetryPosition(daysElapsed) {
-      const curX = mapX(daysElapsed);
-      const ojasVal = calculateOjasPotency(daysElapsed);
-      const luckVal = calculateLuckFactor(daysElapsed);
-      const dopaVal = calculateDopamineReceptorDensity(daysElapsed);
-      const pfcVal = calculatePfcExecutiveControl(daysElapsed);
-
-      document.getElementById('liveTimeLine').setAttribute('x1', curX);
-      document.getElementById('liveTimeLine').setAttribute('x2', curX);
-      document.getElementById('liveOjasDot').setAttribute('cx', curX);
-      document.getElementById('liveOjasDot').setAttribute('cy', mapY(ojasVal));
-      document.getElementById('liveLuckDot').setAttribute('cx', curX);
-      document.getElementById('liveLuckDot').setAttribute('cy', mapY(luckVal));
-      document.getElementById('live-marker-txt').innerText = `● D${daysElapsed.toFixed(1)} (${ojasVal}% / ${luckVal}%)`;
-
-      document.getElementById('liveDopamineTimeLine').setAttribute('x1', curX);
-      document.getElementById('liveDopamineTimeLine').setAttribute('x2', curX);
-      document.getElementById('liveDopamineDot').setAttribute('cx', curX);
-      document.getElementById('liveDopamineDot').setAttribute('cy', mapY(dopaVal));
-      document.getElementById('livePfcDot').setAttribute('cx', curX);
-      document.getElementById('livePfcDot').setAttribute('cy', mapY(pfcVal));
-      document.getElementById('live-dopamine-marker-txt').innerText = `● D${daysElapsed.toFixed(1)} (${dopaVal}% / ${pfcVal}%)`;
-    }
-
-    function updateBrainStatus(daysElapsed) {
-      const s1 = document.getElementById('stage-card-1');
-      const s2 = document.getElementById('stage-card-2');
-      const s3 = document.getElementById('stage-card-3');
-      const pill = document.getElementById('brain-stage-pill');
-      [s1, s2, s3].forEach(el => el.classList.remove('active'));
-
-      if (daysElapsed < 10) {
-        s1.classList.add('active');
-        pill.innerText = 'Phase 1: Stabilization';
-        document.getElementById('stat-pfc').innerText = `${Math.min(30, Math.round(daysElapsed * 3))}%`;
-        document.getElementById('stat-d2').innerText = `${Math.min(25, Math.round(daysElapsed * 2.5))}%`;
-      } else if (daysElapsed < 25) {
-        s2.classList.add('active');
-        pill.innerText = 'Phase 2: Re-Sensitization';
-        document.getElementById('stat-pfc').innerText = `${Math.min(65, 30 + Math.round((daysElapsed - 10) * 2.3))}%`;
-        document.getElementById('stat-d2').innerText = `${Math.min(60, 25 + Math.round((daysElapsed - 10) * 2.3))}%`;
-      } else {
-        s3.classList.add('active');
-        pill.innerText = 'Phase 3: Sovereign Poise';
-        document.getElementById('stat-pfc').innerText = `${Math.min(100, 65 + Math.round((daysElapsed - 25) * 2.3))}%`;
-        document.getElementById('stat-d2').innerText = `${Math.min(100, 60 + Math.round((daysElapsed - 25) * 2.6))}%`;
-      }
-    }
-
-    function updateClockAndTelemetry() {
-      const now = new Date();
-      const istFormatterTime = new Intl.DateTimeFormat('en-GB', {
+      const nowStr = new Date().toLocaleString('en-GB', {
         timeZone: 'Asia/Kolkata',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
         hour: '2-digit',
         minute: '2-digit',
-        second: '2-digit',
         hour12: true
+      }) + ' IST';
+
+      journalEntries.unshift({
+        id: 'j-' + Date.now(),
+        type,
+        title,
+        body,
+        timestamp: nowStr
       });
-      const istFormatterDate = new Intl.DateTimeFormat('en-GB', {
+
+      document.getElementById('entryTitleInput').value = '';
+      document.getElementById('entryBodyInput').value = '';
+      renderJournal();
+    }
+
+    function deleteJournalEntry(id) {
+      journalEntries = journalEntries.filter(item => item.id !== id);
+      renderJournal();
+    }
+
+    // FOCUS TIMER
+    let focusSeconds = 45 * 60;
+    let focusInterval = null;
+
+    function updateFocusDisplay() {
+      const m = Math.floor(focusSeconds / 60);
+      const s = focusSeconds % 60;
+      document.getElementById('focusDisplay').textContent =
+        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startFocusTimer() {
+      if (focusInterval) return;
+      focusInterval = setInterval(() => {
+        if (focusSeconds > 0) {
+          focusSeconds--;
+          updateFocusDisplay();
+        } else {
+          pauseFocusTimer();
+        }
+      }, 1000);
+    }
+
+    function pauseFocusTimer() {
+      clearInterval(focusInterval);
+      focusInterval = null;
+    }
+
+    function resetFocusTimer(mins) {
+      pauseFocusTimer();
+      focusSeconds = mins * 60;
+      updateFocusDisplay();
+    }
+
+    // DEAL & MILESTONE CALCULATORS
+    function calcDeal() {
+      const qty = parseFloat(document.getElementById('qtyInput').value) || 0;
+      const rate = parseFloat(document.getElementById('rateInput').value) || 0;
+      const total = qty * rate;
+      document.getElementById('dealOutput').textContent =
+        `Gross Estimate: $${total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function calcMilestoneDate() {
+      const day = Math.max(1, Math.min(365, parseInt(document.getElementById('targetDayInput').value, 10) || 1));
+      const target = new Date(START_ANCHOR_MS + day * 24 * 60 * 60 * 1000);
+      const formatted = target.toLocaleDateString('en-GB', {
         timeZone: 'Asia/Kolkata',
-        weekday: 'long',
+        weekday: 'short',
         day: '2-digit',
         month: 'short',
         year: 'numeric'
       });
-
-      document.getElementById('liveIstClock').innerText = `${istFormatterTime.format(now).toUpperCase()} IST`;
-      document.getElementById('liveIstDate').innerText = istFormatterDate.format(now);
-
-      const elapsedMs = Math.max(0, now.getTime() - ANCHOR_START_MS);
-      const totalSeconds = Math.floor(elapsedMs / 1000);
-      const daysExact = totalSeconds / 86400;
-      const daysDisplay = daysExact.toFixed(2);
-      const hours = Math.floor((totalSeconds % 86400) / 3600);
-      const minutes = Math.floor((totalSeconds % 3600) / 60);
-      const seconds = totalSeconds % 60;
-
-      document.getElementById('auto-streak-text').innerText = `${daysDisplay} DAYS`;
-      document.getElementById('auto-time-detail').innerText = `${hours}h ${minutes}m ${seconds}s elapsed`;
-
-      const ojasNow = calculateOjasPotency(daysExact);
-      const luckNow = calculateLuckFactor(daysExact);
-      const dopaNow = calculateDopamineReceptorDensity(daysExact);
-
-      document.getElementById('ojas-metric-val').innerText = `${ojasNow}%`;
-      document.getElementById('dopamine-metric-val').innerText = `${dopaNow}%`;
-      document.getElementById('graph-sync-tag').innerText = `DAY ${daysDisplay} • ${ojasNow}% OJAS`;
-      document.getElementById('dopamine-sync-tag').innerText = `DAY ${daysDisplay} • ${dopaNow}% D2`;
-
-      updateLiveTelemetryPosition(daysExact);
-      updateBrainStatus(daysExact);
+      document.getElementById('milestoneOutput').textContent = `Day ${day} Reached: ${formatted} (05:05 AM IST)`;
     }
 
-    function renderTasks() {
-      const list = document.getElementById('dailyProtocolsList');
-      list.innerHTML = '';
-      dailyProtocols.forEach((p) => {
-        const isDone = !!todayTasks[p.id];
-        const row = document.createElement('div');
-        row.className = `proto-item ${isDone ? 'done' : ''}`;
-        row.innerHTML = `
-          <div class="proto-box"></div>
-          <div>
-            <div class="proto-name">${p.title}</div>
-            <div class="proto-desc">${p.desc}</div>
-          </div>
-        `;
-        row.addEventListener('click', () => {
-          todayTasks[p.id] = !todayTasks[p.id];
-          localStorage.setItem(KEY_TODAY_TASKS, JSON.stringify(todayTasks));
-          renderTasks();
-        });
-        list.appendChild(row);
-      });
+    // LIVE CLOCK & 1-YEAR AKHAND TELEMETRY
+    function tick() {
+      const now = new Date();
+      document.getElementById('istClock').textContent =
+        now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: true }).toUpperCase() + ' IST';
+      document.getElementById('istDate').textContent =
+        now.toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' });
 
-      const doneCount = dailyProtocols.filter(p => !!todayTasks[p.id]).length;
-      const pct = Math.round((doneCount / dailyProtocols.length) * 100);
-      document.getElementById('progress-bar-fill').style.width = `${pct}%`;
-    }
+      const diffMs = Math.max(0, now.getTime() - START_ANCHOR_MS);
+      const totalSec = Math.floor(diffMs / 1000);
+      const elapsedDays = totalSec / 86400;
+      const hrs = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
 
-    function resetDayChecklist() {
-      todayTasks = {};
-      localStorage.setItem(KEY_TODAY_TASKS, JSON.stringify(todayTasks));
-      renderTasks();
+      document.getElementById('akhandDaysVal').textContent = `${elapsedDays.toFixed(2)} DAYS`;
+      document.getElementById('akhandClockSub').textContent = `${hrs}h ${mins}m ${secs}s elapsed since 05:05 AM`;
+
+      const pct = Math.min(100, (diffMs / ONE_YEAR_MS) * 100);
+      const remDays = Math.max(0, (365 - elapsedDays)).toFixed(1);
+
+      document.getElementById('yearPctVal').textContent = `${pct.toFixed(2)}%`;
+      document.getElementById('daysRemainingVal').textContent = `${remDays} days remaining to 04 Dec 2027`;
+      document.getElementById('yearProgressLabel').textContent = `${pct.toFixed(2)}% of 365 Days`;
+      document.getElementById('yearProgressBar').style.width = `${pct}%`;
+
+      let phaseName = 'Q1: Foundation';
+      let phaseSub = 'Days 1–90 • Discipline & Frame';
+      if (elapsedDays >= 180) {
+        phaseName = 'H2: Mastery';
+        phaseSub = 'Days 181–365 • Sovereign Expansion';
+      } else if (elapsedDays >= 90) {
+        phaseName = 'Q2: Consolidation';
+        phaseSub = 'Days 91–180 • Compounding Poise';
+      }
+      document.getElementById('currentPhaseTitle').textContent = phaseName;
+      document.getElementById('currentPhaseSub').textContent = phaseSub;
+
+      renderMilestones(elapsedDays);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      renderDailyEditorial();
-      renderAstroWheel(activeChartMode);
-      renderTasks();
-      drawNativeCurves();
-      updateClockAndTelemetry();
-      setInterval(updateClockAndTelemetry, 1000);
+      renderDailyContent();
+      renderAstroChart(currentAstroMode);
+      renderHabits();
+      renderJournal();
+      updateFocusDisplay();
+      calcDeal();
+      calcMilestoneDate();
+      tick();
+      setInterval(tick, 1000);
     });
   </script>
 </body>
