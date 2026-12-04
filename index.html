@@ -3,30 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RION // AKHAND SOVEREIGN COMMAND</title>
+  <title>RION // AKHAND GOLDEN DRAGON COMMAND</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-canvas: #090c12;
-      --bg-surface: rgba(18, 24, 38, 0.72);
-      --bg-surface-strong: rgba(22, 30, 47, 0.9);
-      --bg-glass-hover: rgba(30, 41, 64, 0.85);
-      --gold: #dfb964;
-      --gold-soft: #f3dc9d;
-      --gold-glow: rgba(223, 185, 100, 0.22);
+      --bg-canvas: #080b12;
+      --bg-glass: rgba(16, 22, 36, 0.72);
+      --bg-glass-strong: rgba(22, 30, 48, 0.9);
+      --gold: #e0b85c;
+      --gold-bright: #fae098;
+      --gold-deep: #8c6920;
       --cyan: #38bdf8;
-      --cyan-glow: rgba(56, 189, 248, 0.18);
-      --rose: #fb7185;
       --emerald: #34d399;
       --violet: #c084fc;
+      --rose: #fb7185;
       --ink-primary: #f8fafc;
       --ink-secondary: #cbd5e1;
       --ink-muted: #94a3b8;
       --line-subtle: rgba(148, 163, 184, 0.16);
-      --line-gold: rgba(223, 185, 100, 0.34);
-      --shadow-lux: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --line-gold: rgba(224, 184, 92, 0.36);
+      --shadow-lux: 0 24px 64px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     * {
@@ -38,54 +36,85 @@
     body {
       background-color: var(--bg-canvas);
       background-image:
-        radial-gradient(ellipse 80% 55% at 12% -5%, rgba(223, 185, 100, 0.16), transparent 60%),
-        radial-gradient(ellipse 75% 50% at 88% 5%, rgba(56, 189, 248, 0.15), transparent 60%),
-        radial-gradient(ellipse 65% 50% at 50% 100%, rgba(192, 132, 252, 0.09), transparent 65%),
-        linear-gradient(180deg, #0b0f17 0%, #090c12 50%, #070a0f 100%);
+        radial-gradient(ellipse 75% 50% at 15% 0%, rgba(224, 184, 92, 0.18), transparent 60%),
+        radial-gradient(ellipse 75% 50% at 85% 5%, rgba(56, 189, 248, 0.14), transparent 60%),
+        linear-gradient(180deg, #0b101b 0%, #080b12 55%, #06090f 100%);
       color: var(--ink-primary);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       min-height: 100vh;
-      padding: 26px 18px 64px;
+      padding: 24px 18px 64px;
       line-height: 1.6;
       overflow-x: hidden;
     }
 
-    /* Ambient floating horizon orbs */
-    .ambient-orb {
+    /* LIVE FLOATING ORBS & DRIFTING MOTES */
+    .ambient-field {
       position: fixed;
-      border-radius: 50%;
-      filter: blur(90px);
+      inset: 0;
       pointer-events: none;
       z-index: 0;
+      overflow: hidden;
     }
-    .orb-1 {
-      width: 340px;
-      height: 340px;
-      top: -80px;
-      left: 8%;
-      background: rgba(223, 185, 100, 0.11);
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(95px);
+      animation: orbFloat 14s ease-in-out infinite alternate;
     }
-    .orb-2 {
+
+    .orb-gold {
       width: 380px;
       height: 380px;
-      top: 40px;
-      right: 6%;
-      background: rgba(56, 189, 248, 0.11);
+      top: -90px;
+      left: 6%;
+      background: rgba(224, 184, 92, 0.14);
+    }
+
+    .orb-cyan {
+      width: 420px;
+      height: 420px;
+      top: 30px;
+      right: 5%;
+      background: rgba(56, 189, 248, 0.12);
+      animation-delay: -5s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, 22px) scale(1.08); }
+    }
+
+    .mote {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px var(--gold);
+      opacity: 0.45;
+      animation: moteRise linear infinite;
+    }
+
+    @keyframes moteRise {
+      0% { transform: translateY(105vh) scale(0.7); opacity: 0; }
+      20% { opacity: 0.7; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
     }
 
     .container {
       position: relative;
       z-index: 1;
-      max-width: 1480px;
+      max-width: 1500px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 22px;
     }
 
-    /* GLASSMORPHIC LUXURY PANELS */
     .glass {
-      background: var(--bg-surface);
+      background: var(--bg-glass);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--line-subtle);
@@ -95,108 +124,225 @@
     }
 
     .glass:hover {
-      border-color: rgba(223, 185, 100, 0.28);
+      border-color: rgba(224, 184, 92, 0.34);
     }
 
-    /* HERO HEADER */
-    header.hero {
-      padding: 30px 34px;
+    /* HERO WITH LIVE GOLDEN DRAGON STAGE */
+    header.dragon-hero {
+      padding: 28px 32px;
       border-color: var(--line-gold);
-      background: linear-gradient(135deg, rgba(24, 32, 50, 0.85) 0%, rgba(14, 20, 33, 0.78) 55%, rgba(27, 35, 54, 0.85) 100%);
+      background: linear-gradient(135deg, rgba(25, 34, 54, 0.88) 0%, rgba(13, 19, 32, 0.84) 55%, rgba(28, 36, 56, 0.88) 100%);
       position: relative;
       overflow: hidden;
     }
 
-    header.hero::after {
+    header.dragon-hero::after {
       content: "";
       position: absolute;
       inset: 0 0 auto 0;
       height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold-soft), var(--cyan), var(--gold-soft), transparent);
+      background: linear-gradient(90deg, transparent, var(--gold-bright), var(--cyan), var(--gold-bright), transparent);
+      animation: shimmerSweep 6s linear infinite;
     }
 
-    .hero-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
+    @keyframes shimmerSweep {
+      0% { opacity: 0.65; }
+      50% { opacity: 1; }
+      100% { opacity: 0.65; }
     }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 1080px) { .hero-grid { grid-template-columns: 1fr; } }
 
     .eyebrow {
       font-size: 0.74rem;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--gold-soft);
-      font-weight: 600;
+      color: var(--gold-bright);
+      font-weight: 700;
       margin-bottom: 6px;
     }
 
-    .hero h1 {
+    .dragon-hero h1 {
       font-family: 'Cinzel', serif;
-      font-size: clamp(1.75rem, 3.4vw, 2.65rem);
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
       font-weight: 700;
-      letter-spacing: 3px;
-      background: linear-gradient(120deg, #ffffff 15%, var(--gold-soft) 55%, var(--cyan) 100%);
+      letter-spacing: 2.5px;
+      background: linear-gradient(120deg, #ffffff 10%, var(--gold-bright) 55%, var(--cyan) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero-subtitle {
+    .hero-copy {
       color: var(--ink-secondary);
       font-size: 0.92rem;
-      margin-top: 6px;
+      margin-top: 8px;
+      max-width: 620px;
     }
 
-    .time-module {
-      background: rgba(11, 16, 26, 0.78);
-      border: 1px solid var(--line-gold);
-      border-radius: 12px;
-      padding: 14px 20px;
-      text-align: right;
-      min-width: 220px;
-    }
-
-    .time-module .clock-now {
-      font-family: 'Cinzel', serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--gold-soft);
-      letter-spacing: 1px;
-    }
-
-    .time-module .date-now {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .status-pills {
+    .clock-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line-subtle);
+      gap: 12px;
+      margin-top: 16px;
+      align-items: center;
     }
 
-    .pill {
-      padding: 6px 14px;
-      border-radius: 999px;
+    .clock-chip {
+      background: rgba(9, 13, 22, 0.8);
+      border: 1px solid var(--line-gold);
+      border-radius: 10px;
+      padding: 10px 16px;
+    }
+
+    .clock-chip .t-val {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .clock-chip .t-sub {
       font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid var(--line-subtle);
-      color: var(--ink-secondary);
+      color: var(--ink-muted);
     }
 
-    .pill.gold { border-color: rgba(223, 185, 100, 0.45); color: var(--gold-soft); background: rgba(223, 185, 100, 0.09); }
-    .pill.cyan { border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; background: rgba(56, 189, 248, 0.09); }
-    .pill.emerald { border-color: rgba(52, 211, 153, 0.45); color: #6ee7b7; background: rgba(52, 211, 153, 0.09); }
-    .pill.violet { border-color: rgba(192, 132, 252, 0.45); color: #e9d5ff; background: rgba(192, 132, 252, 0.09); }
+    /* PHOTOREALISTIC + LIVE ANIMATED GOLDEN DRAGON STAGE */
+    .dragon-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(224, 184, 92, 0.42);
+      background: radial-gradient(circle at 65% 35%, rgba(250, 224, 152, 0.2), rgba(10, 15, 25, 0.95) 75%);
+      min-height: 265px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 35px rgba(224, 184, 92, 0.16);
+    }
 
-    /* METRIC STRIP */
+    .dragon-stage img.dragon-photo {
+      width: 100%;
+      height: 265px;
+      object-fit: cover;
+      filter: contrast(1.08) saturate(1.15) brightness(0.88);
+      transform-origin: center;
+      animation: dragonBreath 7s ease-in-out infinite;
+    }
+
+    @keyframes dragonBreath {
+      0%, 100% { transform: scale(1) translateY(0px); }
+      50% { transform: scale(1.045) translateY(-4px); }
+    }
+
+    .dragon-overlay-hud {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 11, 18, 0.15) 0%, rgba(8, 11, 18, 0.78) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 16px;
+      pointer-events: none;
+    }
+
+    .dragon-hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+      box-shadow: 0 0 12px var(--gold-bright);
+      margin-right: 6px;
+      animation: pulseGlow 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .dragon-orbit-ring {
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 1px dashed rgba(250, 224, 152, 0.35);
+      animation: slowSpin 26s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* LIVE MOVING OBJECTS RIBBON */
+    .kinetic-strip {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      overflow: hidden;
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+
+    .track-stage {
+      position: relative;
+      flex: 1;
+      height: 44px;
+      background: rgba(9, 14, 24, 0.75);
+      border: 1px solid var(--line-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .moving-orbiter {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #090c12;
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold));
+      box-shadow: 0 0 18px rgba(224, 184, 92, 0.45);
+      animation: glideAcross 14s linear infinite;
+    }
+
+    .moving-orbiter.secondary {
+      background: linear-gradient(90deg, #7dd3fc, var(--cyan));
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+      animation-delay: -7s;
+    }
+
+    @keyframes glideAcross {
+      0% { left: -240px; }
+      100% { left: calc(100% + 40px); }
+    }
+
+    /* KPI GRID */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -206,78 +352,76 @@
     @media (max-width: 1120px) { .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .metrics-grid { grid-template-columns: 1fr; } }
 
-    .metric-tile {
-      padding: 22px;
+    .metric-card {
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .metric-tile:hover {
+    .metric-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55), 0 0 24px var(--gold-glow);
     }
 
-    .metric-label {
-      font-size: 0.75rem;
+    .m-label {
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 1.5px;
       color: var(--ink-muted);
       font-weight: 600;
     }
 
-    .metric-value {
+    .m-val {
       font-family: 'Cinzel', serif;
-      font-size: 2.05rem;
+      font-size: 2rem;
       font-weight: 700;
       color: #ffffff;
-      line-height: 1.15;
     }
 
-    .metric-value.gold { color: var(--gold-soft); }
-    .metric-value.cyan { color: #7dd3fc; }
-    .metric-value.emerald { color: #6ee7b7; }
+    .m-val.gold { color: var(--gold-bright); }
+    .m-val.cyan { color: #7dd3fc; }
+    .m-val.emerald { color: #6ee7b7; }
 
-    .metric-caption {
-      font-size: 0.82rem;
+    .m-sub {
+      font-size: 0.8rem;
       color: var(--ink-secondary);
     }
 
-    /* SECTION SHELL */
-    .section-card {
+    /* SECTION CARDS */
+    .card {
       padding: 24px 26px;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
-    .section-head {
+    .card-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding-bottom: 14px;
+      gap: 10px;
+      padding-bottom: 13px;
       border-bottom: 1px solid var(--line-subtle);
     }
 
-    .section-title {
+    .card-title {
       font-family: 'Cinzel', serif;
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      letter-spacing: 1.6px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      color: var(--gold-soft);
+      color: var(--gold-bright);
     }
 
     .btn {
-      background: linear-gradient(135deg, rgba(223, 185, 100, 0.18), rgba(223, 185, 100, 0.08));
-      border: 1px solid rgba(223, 185, 100, 0.45);
-      color: var(--gold-soft);
-      padding: 8px 16px;
+      background: linear-gradient(135deg, rgba(224, 184, 92, 0.2), rgba(224, 184, 92, 0.08));
+      border: 1px solid rgba(224, 184, 92, 0.48);
+      color: var(--gold-bright);
+      padding: 8px 15px;
       border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       letter-spacing: 0.8px;
       text-transform: uppercase;
       cursor: pointer;
@@ -285,101 +429,99 @@
     }
 
     .btn:hover {
-      background: linear-gradient(135deg, rgba(223, 185, 100, 0.3), rgba(223, 185, 100, 0.14));
+      background: linear-gradient(135deg, rgba(224, 184, 92, 0.34), rgba(224, 184, 92, 0.15));
       color: #ffffff;
       transform: translateY(-1px);
     }
 
     .btn.cyan {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.08));
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0.08));
       border-color: rgba(56, 189, 248, 0.5);
       color: #7dd3fc;
     }
 
     .btn.cyan:hover {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.32), rgba(56, 189, 248, 0.15));
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.34), rgba(56, 189, 248, 0.16));
       color: #ffffff;
     }
 
     /* 1-YEAR AKHAND TIMELINE */
-    .arc-bar-wrap {
-      background: rgba(11, 16, 26, 0.65);
+    .timeline-box {
+      background: rgba(10, 15, 25, 0.72);
       border: 1px solid var(--line-subtle);
       border-radius: 12px;
       padding: 18px;
     }
 
-    .arc-track {
+    .progress-rail {
       width: 100%;
       height: 11px;
       background: rgba(30, 41, 59, 0.85);
       border-radius: 999px;
       overflow: hidden;
       margin: 10px 0 18px;
-      border: 1px solid rgba(223, 185, 100, 0.25);
     }
 
-    .arc-fill {
+    .progress-bar-live {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--cyan), var(--gold), var(--gold-soft));
+      background: linear-gradient(90deg, var(--cyan), var(--gold), var(--gold-bright));
       border-radius: 999px;
       transition: width 0.4s ease;
     }
 
-    .milestones-4 {
+    .milestones-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
     }
 
-    @media (max-width: 1120px) { .milestones-4 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 600px) { .milestones-4 { grid-template-columns: 1fr; } }
+    @media (max-width: 1120px) { .milestones-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .milestones-grid { grid-template-columns: 1fr; } }
 
-    .milestone {
-      background: rgba(18, 25, 40, 0.75);
+    .m-card {
+      background: rgba(17, 24, 39, 0.8);
       border: 1px solid var(--line-subtle);
       border-radius: 12px;
-      padding: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .milestone.current {
-      border-color: var(--cyan);
-      background: linear-gradient(160deg, rgba(56, 189, 248, 0.12), rgba(18, 25, 40, 0.82));
-      box-shadow: 0 0 28px var(--cyan-glow);
+    .m-card.active {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 24px rgba(224, 184, 92, 0.18);
     }
 
-    .milestone .m-badge {
-      font-size: 0.72rem;
+    .m-card .tag {
+      font-size: 0.7rem;
       font-weight: 700;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: var(--gold-soft);
+      color: var(--gold-bright);
     }
 
-    .milestone .m-name {
+    .m-card .name {
       font-family: 'Cinzel', serif;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       color: #ffffff;
     }
 
-    .milestone .m-target {
+    .m-card .date {
       font-size: 0.78rem;
       color: #7dd3fc;
       font-weight: 600;
     }
 
-    .milestone .m-copy {
-      font-size: 0.83rem;
+    .m-card .desc {
+      font-size: 0.82rem;
       color: var(--ink-secondary);
     }
 
-    /* EDITORIAL & ASTRO GRIDS */
-    .split-12 {
+    /* LAYOUT GRIDS */
+    .grid-12 {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       gap: 20px;
@@ -393,97 +535,86 @@
       .col-7, .col-5, .col-6 { grid-column: span 12; }
     }
 
-    .feature-post {
-      background: linear-gradient(145deg, rgba(223, 185, 100, 0.11), rgba(56, 189, 248, 0.06), rgba(15, 23, 42, 0.7));
-      border: 1px solid rgba(223, 185, 100, 0.35);
-      border-radius: 14px;
-      padding: 22px;
+    /* REDDIT r/semenretention TOP POST SUMMARIES */
+    .reddit-stack {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 12px;
     }
 
-    .feature-post .post-tag {
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: #7dd3fc;
-    }
-
-    .feature-post h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.85rem;
-      font-weight: 700;
-      line-height: 1.2;
-      color: #ffffff;
-    }
-
-    .feature-post p {
-      font-size: 0.92rem;
-      color: var(--ink-secondary);
-    }
-
-    .feature-post .poetic-quote {
-      border-left: 3px solid var(--gold);
-      padding: 6px 0 6px 14px;
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.15rem;
-      color: var(--gold-soft);
-    }
-
-    .article-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .article-card {
-      background: rgba(13, 19, 31, 0.72);
+    .reddit-card {
+      background: rgba(12, 18, 30, 0.82);
       border: 1px solid var(--line-subtle);
+      border-left: 3px solid var(--gold);
       border-radius: 12px;
       padding: 15px 18px;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .article-card:hover {
-      border-color: rgba(223, 185, 100, 0.38);
-      background: var(--bg-glass-hover);
+    .reddit-card:hover {
+      transform: translateX(3px);
+      border-color: rgba(224, 184, 92, 0.45);
     }
 
-    .article-card .meta-line {
+    .reddit-meta {
       display: flex;
       justify-content: space-between;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.1px;
       text-transform: uppercase;
-      color: var(--gold-soft);
-      margin-bottom: 5px;
+      color: #7dd3fc;
     }
 
-    .article-card h3 {
+    .reddit-card h3 {
       font-size: 1rem;
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 4px;
     }
 
-    .article-card p {
-      font-size: 0.84rem;
+    .reddit-card p {
+      font-size: 0.85rem;
       color: var(--ink-secondary);
     }
 
-    /* ASTROLOGY */
-    .tab-group {
+    .feature-spotlight {
+      background: linear-gradient(145deg, rgba(224, 184, 92, 0.12), rgba(56, 189, 248, 0.06), rgba(15, 23, 42, 0.75));
+      border: 1px solid rgba(224, 184, 92, 0.36);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feature-spotlight h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .feature-spotlight blockquote {
+      border-left: 3px solid var(--gold);
+      padding-left: 14px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--gold-bright);
+    }
+
+    /* ASTROLOGICAL WHEEL & CARDS */
+    .tab-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
     .tab-btn {
-      background: rgba(15, 23, 42, 0.75);
+      background: rgba(15, 23, 42, 0.78);
       border: 1px solid var(--line-subtle);
       color: var(--ink-secondary);
       padding: 6px 13px;
@@ -491,17 +622,16 @@
       font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .tab-btn.active {
-      background: rgba(223, 185, 100, 0.18);
-      border-color: var(--gold);
-      color: var(--gold-soft);
+      background: rgba(224, 184, 92, 0.2);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
     }
 
-    .wheel-stage {
-      background: rgba(10, 15, 25, 0.75);
+    .wheel-panel {
+      background: rgba(10, 15, 25, 0.78);
       border: 1px solid var(--line-subtle);
       border-radius: 14px;
       padding: 18px;
@@ -519,59 +649,53 @@
 
     @media (max-width: 640px) { .astro-grid { grid-template-columns: 1fr; } }
 
-    .astro-box {
-      background: rgba(13, 19, 31, 0.72);
+    .astro-item {
+      background: rgba(13, 19, 31, 0.78);
       border: 1px solid var(--line-subtle);
       border-left: 3px solid var(--gold);
       border-radius: 10px;
-      padding: 14px;
+      padding: 13px 15px;
     }
 
-    .astro-box .a-title {
+    .astro-item .a-title {
       font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--gold-soft);
+      font-size: 0.9rem;
+      color: var(--gold-bright);
     }
 
-    .astro-box .a-sub {
-      font-size: 0.76rem;
+    .astro-item .a-sub {
+      font-size: 0.75rem;
       color: #7dd3fc;
       margin-top: 2px;
       font-weight: 600;
     }
 
-    .astro-box .a-text {
+    .astro-item .a-body {
       font-size: 0.82rem;
       color: var(--ink-secondary);
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
     /* HABITS, NOTES & JOURNAL */
-    .habit-item {
+    .habit-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       padding: 12px 15px;
-      background: rgba(13, 19, 31, 0.72);
+      background: rgba(13, 19, 31, 0.78);
       border: 1px solid var(--line-subtle);
       border-radius: 11px;
       cursor: pointer;
       user-select: none;
-      transition: all 0.2s ease;
     }
 
-    .habit-item:hover {
-      border-color: rgba(223, 185, 100, 0.35);
-      background: var(--bg-glass-hover);
-    }
-
-    .habit-item.done {
+    .habit-row.done {
       background: rgba(52, 211, 153, 0.08);
       border-color: rgba(52, 211, 153, 0.4);
     }
 
-    .habit-item.done .h-name {
+    .habit-row.done .h-title {
       text-decoration: line-through;
       color: var(--ink-muted);
     }
@@ -582,7 +706,7 @@
       gap: 12px;
     }
 
-    .tick {
+    .check-box {
       width: 19px;
       height: 19px;
       border-radius: 5px;
@@ -593,18 +717,18 @@
       flex-shrink: 0;
     }
 
-    .habit-item.done .tick {
+    .habit-row.done .check-box {
       background: var(--gold);
-      color: #090c12;
+      color: #080b12;
       font-weight: 700;
       font-size: 12px;
     }
 
-    .habit-item.done .tick::after {
+    .habit-row.done .check-box::after {
       content: "✓";
     }
 
-    .h-name {
+    .h-title {
       font-size: 0.9rem;
       font-weight: 600;
       color: #ffffff;
@@ -615,24 +739,23 @@
       color: var(--ink-muted);
     }
 
-    .badge-count {
+    .streak-tag {
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
-      background: rgba(223, 185, 100, 0.14);
-      color: var(--gold-soft);
-      white-space: nowrap;
+      background: rgba(224, 184, 92, 0.14);
+      color: var(--gold-bright);
     }
 
-    .row-form {
+    .form-line {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
     }
 
     input[type="text"], input[type="number"], textarea, select {
-      background: rgba(11, 16, 26, 0.85);
+      background: rgba(10, 15, 25, 0.88);
       border: 1px solid var(--line-subtle);
       border-radius: 9px;
       color: var(--ink-primary);
@@ -641,7 +764,6 @@
       font-size: 0.88rem;
       outline: none;
       width: 100%;
-      transition: border-color 0.2s ease;
     }
 
     input:focus, textarea:focus, select:focus {
@@ -649,30 +771,29 @@
     }
 
     textarea {
-      min-height: 96px;
+      min-height: 92px;
       resize: vertical;
     }
 
-    .feed-list {
+    .feed-box {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 290px;
+      max-height: 280px;
       overflow-y: auto;
-      padding-right: 4px;
     }
 
-    .feed-card {
-      background: rgba(13, 19, 31, 0.78);
+    .feed-item {
+      background: rgba(13, 19, 31, 0.82);
       border: 1px solid var(--line-subtle);
       border-radius: 11px;
-      padding: 13px 15px;
+      padding: 12px 15px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
-    .feed-meta {
+    .feed-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -681,13 +802,13 @@
       font-weight: 600;
     }
 
-    .feed-body {
-      font-size: 0.88rem;
+    .feed-text {
+      font-size: 0.87rem;
       color: var(--ink-secondary);
       white-space: pre-line;
     }
 
-    .btn-remove {
+    .del-btn {
       background: transparent;
       border: none;
       color: var(--ink-muted);
@@ -695,11 +816,11 @@
       cursor: pointer;
     }
 
-    .btn-remove:hover {
+    .del-btn:hover {
       color: var(--rose);
     }
 
-    /* INTERACTIVE TOOLS */
+    /* LIVE TOOLS */
     .tools-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -708,443 +829,482 @@
 
     @media (max-width: 1060px) { .tools-3 { grid-template-columns: 1fr; } }
 
-    .tool-card {
-      background: rgba(13, 19, 31, 0.75);
+    .tool-box {
+      background: rgba(13, 19, 31, 0.78);
       border: 1px solid var(--line-subtle);
       border-radius: 13px;
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
-    .tool-card h3 {
+    .tool-box h3 {
       font-family: 'Cinzel', serif;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: #7dd3fc;
-      letter-spacing: 1px;
     }
 
-    .timer-digits {
+    .timer-num {
       font-family: 'Cinzel', serif;
-      font-size: 2.1rem;
+      font-size: 2.05rem;
       font-weight: 700;
-      color: var(--gold-soft);
-      letter-spacing: 2px;
+      color: var(--gold-bright);
     }
 
-    .result-box {
-      background: rgba(223, 185, 100, 0.08);
-      border: 1px solid rgba(223, 185, 100, 0.28);
+    .output-pill {
+      background: rgba(224, 184, 92, 0.09);
+      border: 1px solid rgba(224, 184, 92, 0.28);
       border-radius: 9px;
       padding: 11px 14px;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
-      color: var(--gold-soft);
+      color: var(--gold-bright);
     }
 
     footer {
       text-align: center;
       font-size: 0.78rem;
       color: var(--ink-muted);
-      letter-spacing: 1.5px;
-      padding-top: 12px;
+      letter-spacing: 1.4px;
+      padding-top: 10px;
     }
   </style>
 </head>
 <body>
-  <div class="ambient-orb orb-1"></div>
-  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-field" id="ambientField">
+    <div class="orb orb-gold"></div>
+    <div class="orb orb-cyan"></div>
+  </div>
 
   <div class="container">
 
-    <!-- HERO COMMAND HEADER -->
-    <header class="glass hero">
-      <div class="hero-top">
+    <!-- HERO WITH GOLDEN DRAGON & LIVE CLOCK -->
+    <header class="glass dragon-hero">
+      <div class="hero-grid">
         <div>
-          <div class="eyebrow">✦ Rion Majesty • Akhand Sovereign Suite</div>
+          <div class="eyebrow">✦ Rion Majesty • Akhand Golden Dragon Suite</div>
           <h1>SAMRAJYA // AKHAND HORIZON</h1>
-          <p class="hero-subtitle">Anchored to 04 Dec 2026 at 05:05 AM IST • 365-Day Akhand Brahmacharya, Live Telemetry & Daily Intelligence</p>
+          <p class="hero-copy">
+            Anchored to <strong>04 Dec 2026 at 05:05 AM IST</strong> • 365-Day Akhand Brahmacharya Timeline, Live Habit/Notes/Journal Engine, Sidereal Charts & <code>r/semenretention</code> Insights.
+          </p>
+          <div class="clock-bar">
+            <div class="clock-chip">
+              <div class="t-val" id="liveClock">--:--:-- IST</div>
+              <div class="t-sub" id="liveDate">Friday, 04 Dec 2026</div>
+            </div>
+            <div class="clock-chip">
+              <div class="t-val" id="heroStreak">0.00 DAYS</div>
+              <div class="t-sub">Since 04 Dec 2026, 05:05 AM</div>
+            </div>
+          </div>
         </div>
-        <div class="time-module">
-          <div class="clock-now" id="clockNow">--:--:-- IST</div>
-          <div class="date-now" id="dateNow">Friday, 04 Dec 2026</div>
-        </div>
-      </div>
 
-      <div class="status-pills">
-        <span class="pill gold">Akhand Start: 04 Dec 2026 • 05:05 AM</span>
-        <span class="pill cyan">Venus Direct in Libra → Swati</span>
-        <span class="pill violet">Live Habit, Notes & Journal</span>
-        <span class="pill emerald">Daily Rotating Top Post & Articles</span>
+        <div class="dragon-stage">
+          <div class="dragon-orbit-ring"></div>
+          <img
+            class="dragon-photo"
+            src="https://www.lladro.com/media/catalog/product/cache/c663c9190a9709136d2f86eddaea803b/0/1/01002032e.jpg"
+            alt="Photorealistic Golden Dragon Sculpture"
+          />
+          <div class="dragon-overlay-hud">
+            <div class="dragon-hud-top">
+              <span><span class="pulse-dot"></span>GOLDEN DRAGON TELEMETRY</span>
+              <span>AKHAND 365 ARC</span>
+            </div>
+            <div style="font-size:0.78rem; color:#f8fafc; font-weight:600;">
+              Sovereign Composure • Steady Heat • Grounded Execution
+            </div>
+          </div>
+        </div>
       </div>
     </header>
 
-    <!-- 4 KEY METRICS -->
+    <!-- LIVE MOVING OBJECTS RIBBON -->
+    <section class="glass kinetic-strip">
+      <span style="font-size:0.74rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold-bright); white-space:nowrap;">
+        ◈ Live Orbit
+      </span>
+      <div class="track-stage">
+        <div class="moving-orbiter">🐉 Golden Dragon • Akhand 365</div>
+        <div class="moving-orbiter secondary">✦ Venus Direct Libra → Swati</div>
+      </div>
+    </section>
+
+    <!-- 4 METRIC CARDS -->
     <section class="metrics-grid">
-      <div class="glass metric-tile">
-        <span class="metric-label">Akhand Streak</span>
-        <div class="metric-value gold" id="streakDays">0.00 DAYS</div>
-        <span class="metric-caption" id="streakSub">00h 00m 00s since 05:05 AM</span>
+      <div class="glass metric-card">
+        <span class="m-label">Akhand Streak</span>
+        <div class="m-val gold" id="streakMetric">0.00 DAYS</div>
+        <span class="m-sub" id="elapsedSub">00h 00m 00s elapsed</span>
       </div>
-      <div class="glass metric-tile">
-        <span class="metric-label">1-Year Arc Progress</span>
-        <div class="metric-value cyan" id="yearPct">0.00%</div>
-        <span class="metric-caption" id="yearRem">365.0 days to 04 Dec 2027</span>
+      <div class="glass metric-card">
+        <span class="m-label">1-Year (365d) Progress</span>
+        <div class="m-val cyan" id="yearMetric">0.00%</div>
+        <span class="m-sub" id="remMetric">365.0 days to 04 Dec 2027</span>
       </div>
-      <div class="glass metric-tile">
-        <span class="metric-label">Habits Completed Today</span>
-        <div class="metric-value emerald" id="habitScore">0 / 6</div>
-        <span class="metric-caption" id="habitCaption">Click any habit below to log</span>
+      <div class="glass metric-card">
+        <span class="m-label">Daily Habits Logged</span>
+        <div class="m-val emerald" id="habitMetric">0 / 6</div>
+        <span class="m-sub" id="habitSub">Tap habits below to update</span>
       </div>
-      <div class="glass metric-tile">
-        <span class="metric-label">Active Cycle Phase</span>
-        <div class="metric-value gold" id="phaseLabel">Q1 Foundation</div>
-        <span class="metric-caption" id="phaseSub">Days 1–90 • Composure & Rhythm</span>
+      <div class="glass metric-card">
+        <span class="m-label">Cycle Phase</span>
+        <div class="m-val gold" id="phaseMetric">Q1 Foundation</div>
+        <span class="m-sub" id="phaseCaption">Days 1–90 • Composure & Rhythm</span>
       </div>
     </section>
 
     <!-- 1-YEAR AKHAND BRAHMACHARYA TIMELINE -->
-    <section class="glass section-card">
-      <div class="section-head">
-        <span class="section-title">1-Year Akhand Brahmacharya Timeline (04 Dec 2026 – 04 Dec 2027)</span>
-        <span class="pill cyan">365-Day Sovereign Arc</span>
+    <section class="glass card">
+      <div class="card-head">
+        <span class="card-title">1-Year Akhand Brahmacharya Timeline (04 Dec 2026 – 04 Dec 2027)</span>
+        <span class="streak-tag" id="arcPctTag">0.00% Complete</span>
       </div>
-      <div class="arc-bar-wrap">
+      <div class="timeline-box">
         <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.8rem; color:var(--ink-secondary);">
           <span>Start: 04 Dec 2026 (05:05 AM IST)</span>
-          <span id="arcPctText" style="color:var(--gold-soft); font-weight:700;">0.00% Complete</span>
-          <span>Completion: 04 Dec 2027 (05:05 AM IST)</span>
+          <span>Target Seal: 04 Dec 2027 (05:05 AM IST)</span>
         </div>
-        <div class="arc-track">
-          <div class="arc-fill" id="arcFill"></div>
+        <div class="progress-rail">
+          <div class="progress-bar-live" id="yearProgressFill"></div>
         </div>
-        <div class="milestones-4" id="milestonesGrid"></div>
+        <div class="milestones-grid" id="milestonesContainer"></div>
       </div>
     </section>
 
-    <!-- DAILY TOP POST & TOP ARTICLES -->
-    <section class="split-12">
-      <div class="glass section-card col-7">
-        <div class="section-head">
-          <span class="section-title">Top Post of the Day</span>
-          <button class="btn" id="cyclePostBtn">Next Daily Edition</button>
+    <!-- REDDIT r/semenretention TOP INFORMATIVE SUMMARIES + DAILY SPOTLIGHT -->
+    <section class="grid-12">
+      <div class="glass card col-7">
+        <div class="card-head">
+          <span class="card-title">Top Informative Summaries From r/Semenretention</span>
+          <button class="btn" id="shuffleRedditBtn">Cycle Summaries</button>
         </div>
-        <div class="feature-post">
-          <div class="post-tag" id="postTag">Daily Sovereign Dispatch</div>
-          <h2 id="postHeading">Loading...</h2>
-          <p id="postCopy"></p>
-          <div class="poetic-quote" id="postQuote"></div>
-        </div>
+        <div class="reddit-stack" id="redditSummariesList"></div>
       </div>
 
-      <div class="glass section-card col-5">
-        <div class="section-head">
-          <span class="section-title">Top Articles Today</span>
-          <span class="pill gold" id="editionPill">Edition #01</span>
+      <div class="glass card col-5">
+        <div class="card-head">
+          <span class="card-title">Daily Sovereign Dispatch</span>
+          <span class="streak-tag" id="dispatchEditionTag">Edition #01</span>
         </div>
-        <div class="article-stack" id="articlesBox"></div>
+        <div class="feature-spotlight">
+          <div style="font-size:0.72rem; font-weight:700; letter-spacing:1.6px; text-transform:uppercase; color:#7dd3fc;" id="dispatchKicker"></div>
+          <h2 id="dispatchTitle"></h2>
+          <p id="dispatchBody" style="font-size:0.9rem; color:var(--ink-secondary);"></p>
+          <blockquote id="dispatchQuote"></blockquote>
+        </div>
       </div>
     </section>
 
-    <!-- CURRENT ASTROLOGICAL CHARTS & TRANSITS -->
-    <section class="split-12">
-      <div class="glass section-card col-6">
-        <div class="section-head">
-          <span class="section-title">Current Astrological Charts</span>
-          <div class="tab-group">
-            <button class="tab-btn active" onclick="selectChart('transit', this)">Dec 4 Transit</button>
-            <button class="tab-btn" onclick="selectChart('rion', this)">Rion Swati</button>
-            <button class="tab-btn" onclick="selectChart('synastry', this)">Rion × Momo</button>
+    <!-- CURRENT ASTROLOGICAL CHARTS -->
+    <section class="grid-12">
+      <div class="glass card col-6">
+        <div class="card-head">
+          <span class="card-title">Current Astrological Charts</span>
+          <div class="tab-row">
+            <button class="tab-btn active" onclick="switchChart('transit', this)">Dec 4 Transit</button>
+            <button class="tab-btn" onclick="switchChart('rion', this)">Rion Swati</button>
+            <button class="tab-btn" onclick="switchChart('synastry', this)">Rion × Momo</button>
           </div>
         </div>
-        <div class="wheel-stage">
-          <svg id="chartWheel" viewBox="0 0 340 340" style="width:100%; max-width:300px; height:auto;">
+        <div class="wheel-panel">
+          <svg id="wheelSvg" viewBox="0 0 340 340" style="width:100%; max-width:295px; height:auto;">
             <defs>
-              <radialGradient id="wheelAura" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.16"/>
-                <stop offset="65%" stop-color="#dfb964" stop-opacity="0.06"/>
-                <stop offset="100%" stop-color="#090c12" stop-opacity="0"/>
+              <radialGradient id="chartGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#e0b85c" stop-opacity="0.18"/>
+                <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.06"/>
+                <stop offset="100%" stop-color="#080b12" stop-opacity="0"/>
               </radialGradient>
             </defs>
-            <circle cx="170" cy="170" r="152" fill="url(#wheelAura)" stroke="#dfb964" stroke-width="1.5" stroke-opacity="0.65"/>
+            <circle cx="170" cy="170" r="152" fill="url(#chartGlow)" stroke="#e0b85c" stroke-width="1.5" stroke-opacity="0.7"/>
             <circle cx="170" cy="170" r="116" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
             <circle cx="170" cy="170" r="76" fill="none" stroke="rgba(56,189,248,0.35)" stroke-width="1" stroke-dasharray="3,3"/>
-            <circle cx="170" cy="170" r="35" fill="rgba(15,23,42,0.9)" stroke="#dfb964" stroke-width="1.2"/>
-            <g id="wheelLines"></g>
-            <g id="wheelMarkers"></g>
-            <text x="170" y="167" fill="#f3dc9d" font-size="9.5" text-anchor="middle" font-weight="bold" id="wheelTitle">TRANSIT</text>
-            <text x="170" y="181" fill="#94a3b8" font-size="8" text-anchor="middle" id="wheelSub">04 DEC 2026</text>
+            <circle cx="170" cy="170" r="35" fill="rgba(15,23,42,0.9)" stroke="#e0b85c" stroke-width="1.2"/>
+            <g id="wheelSpokes"></g>
+            <g id="wheelPlanets"></g>
+            <text x="170" y="167" fill="#fae098" font-size="9.5" text-anchor="middle" font-weight="bold" id="wheelCenterMain">TRANSIT</text>
+            <text x="170" y="181" fill="#94a3b8" font-size="8" text-anchor="middle" id="wheelCenterSub">04 DEC 2026</text>
           </svg>
-          <p id="wheelNote" style="font-size:0.84rem; color:var(--ink-secondary); text-align:center;"></p>
+          <p id="wheelSummaryText" style="font-size:0.84rem; color:var(--ink-secondary); text-align:center;"></p>
         </div>
       </div>
 
-      <div class="glass section-card col-6">
-        <div class="section-head">
-          <span class="section-title">Planetary & Axis Readings</span>
-          <span class="pill cyan">Lahiri Sidereal</span>
+      <div class="glass card col-6">
+        <div class="card-head">
+          <span class="card-title">Planetary & Synastry Breakdown</span>
+          <span class="streak-tag">Lahiri Sidereal</span>
         </div>
-        <div class="astro-grid" id="astroCards"></div>
+        <div class="astro-grid" id="astroBreakdownGrid"></div>
       </div>
     </section>
 
-    <!-- LIVE HABIT TRACKER, NOTES & JOURNAL -->
-    <section class="split-12">
-      <div class="glass section-card col-6">
-        <div class="section-head">
-          <span class="section-title">Live Habit Tracker</span>
-          <button class="btn" onclick="resetAllHabits()">Reset Day</button>
+    <!-- LIVE HABITS, NOTES & JOURNAL -->
+    <section class="grid-12">
+      <div class="glass card col-6">
+        <div class="card-head">
+          <span class="card-title">Live Habit Tracker</span>
+          <button class="btn" onclick="resetHabits()">Reset Day</button>
         </div>
-        <div class="row-form">
-          <input type="text" id="habitInput" placeholder="Add a habit (e.g., 100m sprints, warm ginger water)..." />
-          <button class="btn cyan" onclick="addNewHabit()">+ Add</button>
+        <div class="form-line">
+          <input type="text" id="newHabitText" placeholder="Add a daily habit (e.g., 100m sprints, warm ginger water)..." />
+          <button class="btn cyan" onclick="addHabitItem()">+ Add</button>
         </div>
         <div id="habitsList" style="display:flex; flex-direction:column; gap:9px;"></div>
       </div>
 
-      <div class="glass section-card col-6">
-        <div class="section-head">
-          <span class="section-title">Live Notes & Sovereign Journal</span>
-          <span class="pill violet" id="entryCounter">0 Saved</span>
+      <div class="glass card col-6">
+        <div class="card-head">
+          <span class="card-title">Live Notes & Sovereign Journal</span>
+          <span class="streak-tag" id="notesBadge">0 Entries</span>
         </div>
-        <div class="row-form">
-          <select id="entryKind" style="max-width:160px;">
+        <div class="form-line">
+          <select id="noteCategory" style="max-width:155px;">
             <option value="Journal">Journal</option>
             <option value="Quick Note">Quick Note</option>
             <option value="Trade / Deal">Trade / Deal</option>
             <option value="Frame Log">Frame Log</option>
           </select>
-          <input type="text" id="entryHeading" placeholder="Headline or focus tag..." />
+          <input type="text" id="noteTitle" placeholder="Title or focus tag..." />
         </div>
-        <textarea id="entryContent" placeholder="Capture thoughts, daily wins, notes, or reflections..."></textarea>
+        <textarea id="noteBody" placeholder="Write your reflection, note, or daily log..."></textarea>
         <div style="display:flex; justify-content:flex-end;">
-          <button class="btn cyan" onclick="addEntry()">Save Entry</button>
+          <button class="btn cyan" onclick="saveNoteEntry()">Save Entry</button>
         </div>
-        <div class="feed-list" id="entryFeed"></div>
+        <div class="feed-box" id="notesFeed"></div>
       </div>
     </section>
 
-    <!-- INTERACTIVE LIVE TOOLS -->
-    <section class="glass section-card">
-      <div class="section-head">
-        <span class="section-title">Interactive Command Tools</span>
-        <span class="pill emerald">Live Utilities</span>
+    <!-- INTERACTIVE TOOLS -->
+    <section class="glass card">
+      <div class="card-head">
+        <span class="card-title">Live Interactive Command Tools</span>
+        <span class="streak-tag">Real-Time</span>
       </div>
       <div class="tools-3">
-        <div class="tool-card">
-          <h3>Deep Work Timer</h3>
-          <div class="timer-digits" id="timerReadout">45:00</div>
-          <div class="row-form">
-            <button class="btn cyan" onclick="startTimer()">Start</button>
-            <button class="btn" onclick="stopTimer()">Pause</button>
-            <button class="btn" onclick="setTimer(45)">45m</button>
-            <button class="btn" onclick="setTimer(90)">90m</button>
+        <div class="tool-box">
+          <h3>Deep Execution Timer</h3>
+          <div class="timer-num" id="timerDisplay">45:00</div>
+          <div class="form-line">
+            <button class="btn cyan" onclick="runTimer()">Start</button>
+            <button class="btn" onclick="pauseTimer()">Pause</button>
+            <button class="btn" onclick="resetTimer(45)">45m</button>
+            <button class="btn" onclick="resetTimer(90)">90m</button>
           </div>
-          <p style="font-size:0.8rem; color:var(--ink-muted);">Focused blocks for trade structuring, reading, or strategic planning.</p>
+          <p style="font-size:0.8rem; color:var(--ink-muted);">Focused blocks for trade execution, reading, or strategic planning.</p>
         </div>
 
-        <div class="tool-card">
+        <div class="tool-box">
           <h3>Deal Margin Estimator</h3>
-          <div class="row-form">
-            <input type="number" id="dealVol" value="5000" placeholder="Metric Tons" />
-            <input type="number" id="dealRate" value="7.50" step="0.10" placeholder="Rate ($/MT)" />
+          <div class="form-line">
+            <input type="number" id="volInput" value="5000" placeholder="Metric Tons" />
+            <input type="number" id="rateInput" value="7.50" step="0.10" placeholder="Rate ($/MT)" />
           </div>
-          <button class="btn" onclick="computeDeal()">Calculate</button>
-          <div class="result-box" id="dealResult">Estimated Gross: $37,500.00</div>
+          <button class="btn" onclick="calcMargin()">Calculate</button>
+          <div class="output-pill" id="marginOutput">Estimated Gross: $37,500.00</div>
         </div>
 
-        <div class="tool-card">
+        <div class="tool-box">
           <h3>Akhand Day Calculator</h3>
-          <div class="row-form">
-            <input type="number" id="dayQuery" value="90" min="1" max="365" placeholder="Day (1–365)" />
-            <button class="btn cyan" onclick="computeDayDate()">Lookup</button>
+          <div class="form-line">
+            <input type="number" id="dayInput" value="90" min="1" max="365" placeholder="Day (1–365)" />
+            <button class="btn cyan" onclick="calcDayTarget()">Lookup</button>
           </div>
-          <div class="result-box" id="dayResult">Day 90: 04 Mar 2027 (05:05 AM IST)</div>
+          <div class="output-pill" id="dayOutput">Day 90: 04 Mar 2027 (05:05 AM IST)</div>
         </div>
       </div>
     </section>
 
     <footer>
-      RION MAJESTY • AKHAND SOVEREIGN SUITE • 04 DEC 2026 (05:05 AM IST) → 04 DEC 2027
+      RION MAJESTY • AKHAND GOLDEN DRAGON SUITE • 04 DEC 2026 (05:05 AM IST) → 04 DEC 2027
     </footer>
 
   </div>
 
   <script>
     const START_MS = new Date('2026-12-04T05:05:00+05:30').getTime();
-    const YEAR_MS = 365 * 24 * 60 * 60 * 1000;
+    const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 
-    const HABIT_STORAGE = 'rion_suite_habits_v2';
-    const ENTRY_STORAGE = 'rion_suite_entries_v2';
+    const HABITS_KEY = 'rion_dragon_habits_v1';
+    const NOTES_KEY = 'rion_dragon_notes_v1';
 
-    const initialHabits = [
-      { id: 'hb1', name: '05:05 AM Akhand Anchor & Warm Water', sub: 'Morning calm & hydration', streak: 1, done: true },
-      { id: 'hb2', name: 'Cold Shower & Crisp Grooming', sub: 'Clean nervous system reset', streak: 1, done: false },
-      { id: 'hb3', name: 'Workout / Calisthenics / Sprints', sub: 'Physical grounding & energy', streak: 1, done: false },
-      { id: 'hb4', name: 'Desk Air Gap (No Bed Scrolling)', sub: 'Focused mental boundary', streak: 1, done: false },
-      { id: 'hb5', name: 'EMPR Exports & Arvan Energy Parseh', sub: 'Steady commercial progress', streak: 1, done: false },
-      { id: 'hb6', name: 'Calm, Playful Relational Frame', sub: 'Warmth without over-analyzing', streak: 1, done: false }
+    const defaultHabits = [
+      { id: 'dh1', title: '05:05 AM Akhand Anchor & Warm Water', sub: 'Morning poise & hydration', streak: 1, done: true },
+      { id: 'dh2', title: 'Cold Shower & Crisp Grooming', sub: 'Nervous system & physical reset', streak: 1, done: false },
+      { id: 'dh3', title: 'Workout / Calisthenics / Sprints', sub: 'Strength & mental clarity', streak: 1, done: false },
+      { id: 'dh4', title: 'Desk Air Gap (No Bed Scrolling)', sub: 'Focused attention perimeter', streak: 1, done: false },
+      { id: 'dh5', title: 'EMPR Exports & Arvan Energy Parseh', sub: 'Steady trade & deal execution', streak: 1, done: false },
+      { id: 'dh6', title: 'Calm, Unhurried Relational Frame', sub: 'Warmth without over-analyzing', streak: 1, done: false }
     ];
 
-    let habitsData = JSON.parse(localStorage.getItem(HABIT_STORAGE)) || initialHabits;
-    let entriesData = JSON.parse(localStorage.getItem(ENTRY_STORAGE)) || [
+    let habits = JSON.parse(localStorage.getItem(HABITS_KEY)) || defaultHabits;
+    let notes = JSON.parse(localStorage.getItem(NOTES_KEY)) || [
       {
-        id: 'e-start',
-        kind: 'Journal',
-        heading: 'Akhand 365-Day Arc Initiated (05:05 AM)',
-        content: 'Started the 1-year Akhand Brahmacharya clock on 04 Dec 2026 at 05:05 AM IST. Holding calm poise, clean habits, and steady execution.',
+        id: 'init-note',
+        category: 'Journal',
+        title: 'Akhand 365-Day Arc Started (05:05 AM IST)',
+        body: 'Anchored the 1-year Akhand Brahmacharya timeline at 05:05 AM on 04 Dec 2026. Keeping composure steady, habits clean, and warmth effortless.',
         time: '04 Dec 2026, 05:05 AM IST'
       }
     ];
 
-    const arcMilestones = [
-      { day: 30, badge: 'Day 30 • Month 1', title: 'Rhythm & Grounding', copy: 'Lock in daily routines, warm hydration, and steady composure.' },
-      { day: 90, badge: 'Day 90 • Quarter 1', title: 'Clarity & Momentum', copy: 'Sustained focus, sharper decision-making, and clean consistency.' },
-      { day: 180, badge: 'Day 180 • Mid-Year', title: 'Sovereign Poise', copy: 'Unshakeable calm under pressure and compounding real-world execution.' },
-      { day: 365, badge: 'Day 365 • Full Year', title: 'Akhand Milestone', copy: 'Complete 365-day arc from 04 Dec 2026 to 04 Dec 2027 at 05:05 AM IST.' }
+    const milestones = [
+      { day: 30, tag: 'Day 30 • Month 1', title: 'Rhythm & Grounding', desc: 'Build unshakeable morning habits, calm poise, and steady focus.' },
+      { day: 90, tag: 'Day 90 • Quarter 1', title: 'Clarity & Momentum', desc: 'Sustained emotional stability, sharper focus, and clean execution.' },
+      { day: 180, tag: 'Day 180 • Half-Year', title: 'Sovereign Standard', desc: 'Composed leadership under pressure and compounding real-world progress.' },
+      { day: 365, tag: 'Day 365 • Full Year', title: 'Akhand Seal', desc: 'Full 365-day arc completed from 04 Dec 2026 to 04 Dec 2027 at 05:05 AM IST.' }
     ];
 
-    const editions = [
+    const redditSets = [
+      [
+        {
+          meta: 'r/Semenretention • Emotional Regulation & Self-Trust',
+          title: 'Stability, Lower Social Anxiety & Higher Stress Tolerance',
+          summary: 'Longer streaks often reduce mood swings and impulsive reactions because you stop trading long-term self-respect for short-term relief—making it easier to sit with pressure calmly.'
+        },
+        {
+          meta: 'r/Semenretention • Transmutation & Focus',
+          title: 'Channeling Stored Drive Into Training, Craft & Clear Goals',
+          summary: 'Community reports emphasize pairing retention with physical training (weights, calisthenics, sprints), clean whole foods, and concrete goals so surplus energy becomes focused execution rather than restlessness.'
+        },
+        {
+          meta: 'r/Semenretention • Lust Abolition & Poise',
+          title: 'Moving From Reactive Desire to Grounded Presence',
+          summary: 'Dropping compulsive lust and doomscrolling shifts attention from fleeting impulses toward genuine confidence, steady self-command, and relaxed presence around others.'
+        }
+      ],
+      [
+        {
+          meta: 'r/Semenretention • Consistency & Identity',
+          title: 'Treating Retention as a Lifestyle Habit Rather Than a Fragile Trophy',
+          summary: 'Sustainable streaks come from daily discipline, self-respect, and purposeful work—not obsessing over day counts or spiraling over temporary mental dips.'
+        },
+        {
+          meta: 'r/Semenretention • Energy & Discipline Loop',
+          title: 'Discipline Requires Energy; Retention Helps Preserve It',
+          summary: 'Avoiding unnecessary depletion frees up mental bandwidth and physical stamina for demanding work, reading, and long-horizon commitments.'
+        },
+        {
+          meta: 'r/Semenretention • Clarity & Communication',
+          title: 'Sharper Articulation, Poise & Unhurried Pace',
+          summary: 'Many practitioners note calmer speech, clearer boundaries, and less overthinking in everyday conversations when overstimulation stays low.'
+        }
+      ]
+    ];
+
+    const dispatches = [
       {
         pill: 'Edition #01 • Libra & Swati',
-        tag: 'Top Post • Calm Magnetism',
-        heading: 'Steady Poise Always Outlasts Loud Reaction',
-        copy: 'When your center stays unhurried and warm, connection feels effortless and your work stays sharp. Let calm confidence lead every room and every conversation.',
-        quote: '“True strength never rushes; it stands clear, warm, and certain.”',
-        articles: [
-          { cat: 'Relationship Poise', title: 'Turning Playful Jabs Into Warmth With Ease', summary: 'A light, unbothered reply keeps the mood inviting without over-analyzing.' },
-          { cat: '1-Year Discipline', title: 'Why Simple Daily Wins Build a 365-Day Streak', summary: 'Consistency comes from repeatable habits rather than dramatic intensity.' },
-          { cat: 'Trade & Craft', title: 'Methodical Follow-Through Across Markets', summary: 'Verify details calmly and keep momentum moving step by step.' }
-        ]
+        kicker: 'Daily Sovereign Dispatch',
+        title: 'Steady Poise Always Outlasts Loud Reaction',
+        body: 'When your center stays unhurried and warm, connection feels natural and your work stays sharp. Hold calm confidence across EMPR Exports, Arvan Energy Parseh, and your personal life.',
+        quote: '“True strength never rushes; it stands clear, warm, and certain.”'
       },
       {
         pill: 'Edition #02 • Chitra Axis',
-        tag: 'Top Post • Charm & Structure',
-        heading: 'Pairing Sharp Ambition With Genuine Tenderness',
-        copy: 'High standards in business and discipline do not require hardness in love. Balancing decisive leadership with thoughtful affection keeps attraction alive.',
-        quote: '“Poise is the bridge between quiet power and open warmth.”',
-        articles: [
-          { cat: 'Focus Architecture', title: 'Protecting Deep Work From Digital Drift', summary: 'Keep devices out of bed and guard uninterrupted morning blocks.' },
-          { cat: 'Cross-Border Harmony', title: 'Patience & Clarity Across Distance', summary: 'Steady presence builds trust over time without forcing urgency.' },
-          { cat: 'Vitality', title: 'Warm Hydration, Movement & Clean Rest', summary: 'Small physical resets keep energy balanced all day.' }
-        ]
-      },
-      {
-        pill: 'Edition #03 • Anuradha Flow',
-        tag: 'Top Post • Quiet Leverage',
-        heading: 'Let Your Actions Carry the Weight',
-        copy: 'You rarely need to explain your direction when your habits and follow-through already show it. Stay grounded, keep your word, and let things unfold cleanly.',
-        quote: '“Stillness reveals what restless overthinking hides.”',
-        articles: [
-          { cat: 'Mindset', title: 'Letting Passing Moods Pass Without Drama', summary: 'Not every quiet moment or small shift needs a story attached to it.' },
-          { cat: 'Execution', title: 'Structuring Deals Before Celebrating', summary: 'Clear terms and clean preparation prevent unnecessary friction.' },
-          { cat: 'Night Reset', title: 'Closing the Day With Intention', summary: 'Log notes, set tomorrow’s focus, and rest well.' }
-        ]
+        kicker: 'Daily Sovereign Dispatch',
+        title: 'Pairing Sharp Ambition With Genuine Tenderness',
+        body: 'Decisive standards in business and discipline do not require hardness in love. Balancing calm leadership with playful warmth keeps attraction alive.',
+        quote: '“Poise is the bridge between quiet power and open warmth.”'
       }
     ];
 
-    let editionIdx = 0;
-    let chartMode = 'transit';
+    let redditIdx = 0;
+    let dispatchIdx = 0;
+    let activeChart = 'transit';
 
-    function activeEdition() {
-      const now = new Date();
-      const start = new Date(now.getFullYear(), 0, 0);
-      const doy = Math.floor((now - start) / 86400000);
-      return editions[(doy + editionIdx) % editions.length];
-    }
-
-    function renderEditorial() {
-      const ed = activeEdition();
-      document.getElementById('editionPill').textContent = ed.pill;
-      document.getElementById('postTag').textContent = ed.tag;
-      document.getElementById('postHeading').textContent = ed.heading;
-      document.getElementById('postCopy').textContent = ed.copy;
-      document.getElementById('postQuote').textContent = ed.quote;
-
-      const box = document.getElementById('articlesBox');
-      box.innerHTML = '';
-      ed.articles.forEach((a, i) => {
+    function renderRedditAndDispatch() {
+      const list = document.getElementById('redditSummariesList');
+      list.innerHTML = '';
+      redditSets[redditIdx % redditSets.length].forEach((item) => {
         const card = document.createElement('div');
-        card.className = 'article-card';
+        card.className = 'reddit-card';
         card.innerHTML = `
-          <div class="meta-line"><span>0${i + 1} • ${a.cat}</span><span>FEATURED</span></div>
-          <h3>${a.title}</h3>
-          <p>${a.summary}</p>
+          <div class="reddit-meta"><span>${item.meta}</span><span>SUMMARY</span></div>
+          <h3>${item.title}</h3>
+          <p>${item.summary}</p>
         `;
-        box.appendChild(card);
+        list.appendChild(card);
       });
+
+      const d = dispatches[dispatchIdx % dispatches.length];
+      document.getElementById('dispatchEditionTag').textContent = d.pill;
+      document.getElementById('dispatchKicker').textContent = d.kicker;
+      document.getElementById('dispatchTitle').textContent = d.title;
+      document.getElementById('dispatchBody').textContent = d.body;
+      document.getElementById('dispatchQuote').textContent = d.quote;
     }
 
-    document.getElementById('cyclePostBtn').addEventListener('click', () => {
-      editionIdx = (editionIdx + 1) % editions.length;
-      renderEditorial();
+    document.getElementById('shuffleRedditBtn').addEventListener('click', () => {
+      redditIdx++;
+      dispatchIdx++;
+      renderRedditAndDispatch();
     });
 
-    const charts = {
+    const astroData = {
       transit: {
-        t1: 'TRANSIT',
-        t2: '04 DEC 2026',
+        main: 'TRANSIT',
+        sub: '04 DEC 2026',
         note: 'Venus direct in Libra toward Swati; Moon crossing Chitra toward Libra/Swati; Mercury entering Anuradha.',
-        pts: [
-          { label: 'Ve ♎', deg: 194, color: '#f3dc9d' },
+        nodes: [
+          { label: 'Ve ♎', deg: 194, color: '#fae098' },
           { label: 'Mo ♍→♎', deg: 176, color: '#38bdf8' },
           { label: 'Me ♏', deg: 224, color: '#34d399' },
           { label: 'Ju/Ma ♌', deg: 132, color: '#fbbf24' },
           { label: 'Sa ♓', deg: 342, color: '#cbd5e1' }
         ],
         cards: [
-          { title: 'Venus Direct (Libra)', sub: 'Chitra → Swati Arc', text: 'Supports warmth, charm, and easy relational flow.' },
-          { title: 'Moon Transit', sub: 'Virgo/Chitra → Libra/Swati', text: 'Shifts from practical tasks toward connection and poise.' },
-          { title: 'Mercury in Anuradha', sub: 'Scorpio Zone', text: 'Sharpens strategic structuring and calm perception.' },
-          { title: 'Jupiter & Mars (Leo)', sub: 'Direct Movement', text: 'Backs steady leadership, discipline, and confidence.' }
+          { title: 'Venus Direct (Libra)', sub: 'Chitra → Swati Arc', body: 'Supports warmth, charm, and easy relational flow.' },
+          { title: 'Moon Transit', sub: 'Virgo/Chitra → Libra/Swati', body: 'Moves from practical tasks toward balance and connection.' },
+          { title: 'Mercury in Anuradha', sub: 'Scorpio Zone', body: 'Sharpens strategic structuring and calm perception.' },
+          { title: 'Jupiter & Mars (Leo)', sub: 'Direct Movement', body: 'Backs steady leadership, discipline, and confidence.' }
         ]
       },
       rion: {
-        t1: 'RION NATAL',
-        t2: 'SWATI MOON • ♎',
+        main: 'RION NATAL',
+        sub: 'SWATI MOON • ♎',
         note: 'Swati Moon in Libra anchors poise, autonomy, and sharp adaptability.',
-        pts: [
-          { label: 'Swati Mo', deg: 191, color: '#f3dc9d' },
+        nodes: [
+          { label: 'Swati Mo', deg: 191, color: '#fae098' },
           { label: 'Sun ♌', deg: 135, color: '#fbbf24' },
           { label: 'Ve/Me', deg: 156, color: '#38bdf8' },
           { label: 'Ju ♋', deg: 105, color: '#34d399' }
         ],
         cards: [
           { title: 'Swati Moon', sub: 'Libra Nakshatra', text: 'Natural balance, independence, and composed poise.' },
-          { title: 'Fire & Leadership', sub: 'Long-Term Vision', text: 'Drives enterprise building and clear direction.' },
-          { title: 'Jupiter Growth', sub: 'Expansion Arc', text: 'Supports wisdom, steadiness, and upward progress.' },
-          { title: 'Saturn Discipline', sub: 'Structured Mastery', text: 'Rewards patient consistency and clean execution.' }
+          { title: 'Fire & Leadership', sub: 'Long-Term Vision', body: 'Drives enterprise building and clear direction.' },
+          { title: 'Jupiter Growth', sub: 'Expansion Arc', body: 'Supports wisdom, steadiness, and upward progress.' },
+          { title: 'Saturn Discipline', sub: 'Structured Mastery', body: 'Rewards patient consistency and clean execution.' }
         ]
       },
       synastry: {
-        t1: 'RION × MOMO',
-        t2: 'SWATI × CHITRA',
-        note: 'Swati and Chitra sit close on the Libra axis—blending independence, grace, and playful banter.',
-        pts: [
-          { label: 'Swati', deg: 191, color: '#f3dc9d' },
+        main: 'RION × MOMO',
+        sub: 'SWATI × CHITRA',
+        note: 'Swati and Chitra sit side by side on the Libra axis—blending independence, grace, and playful banter.',
+        nodes: [
+          { label: 'Swati', deg: 191, color: '#fae098' },
           { label: 'Chitra', deg: 183, color: '#fb7185' },
           { label: 'Tr Venus', deg: 186, color: '#38bdf8' }
         ],
         cards: [
-          { title: 'Swati × Chitra Axis', sub: 'Libra Resonance', text: 'Strong mutual magnetism and playful chemistry.' },
-          { title: 'Banter & Warmth', sub: 'Light Connection', text: 'Teasing and affection flow naturally without over-reading.' },
-          { title: 'Steady Pace', sub: 'Long-Distance Frame', text: 'Calm composure keeps the bond relaxed and secure.' },
-          { title: 'Shared Horizon', sub: 'Arvan Energy Parseh', text: 'Aligned vision paired with practical follow-through.' }
+          { title: 'Swati × Chitra Axis', sub: 'Libra Resonance', body: 'Strong mutual magnetism and playful chemistry.' },
+          { title: 'Banter & Warmth', sub: 'Light Connection', body: 'Teasing and affection flow naturally without over-reading.' },
+          { title: 'Steady Pace', sub: 'Long-Distance Frame', body: 'Calm composure keeps the bond relaxed and secure.' },
+          { title: 'Shared Horizon', sub: 'Arvan Energy Parseh', body: 'Aligned vision paired with practical follow-through.' }
         ]
       }
     };
 
-    function drawChart(key) {
-      const c = charts[key];
-      document.getElementById('wheelTitle').textContent = c.t1;
-      document.getElementById('wheelSub').textContent = c.t2;
-      document.getElementById('wheelNote').textContent = c.note;
+    function renderAstro(key) {
+      const c = astroData[key];
+      document.getElementById('wheelCenterMain').textContent = c.main;
+      document.getElementById('wheelCenterSub').textContent = c.sub;
+      document.getElementById('wheelSummaryText').textContent = c.note;
 
-      const lines = document.getElementById('wheelLines');
-      const markers = document.getElementById('wheelMarkers');
-      lines.innerHTML = '';
-      markers.innerHTML = '';
+      const spokes = document.getElementById('wheelSpokes');
+      const planets = document.getElementById('wheelPlanets');
+      spokes.innerHTML = '';
+      planets.innerHTML = '';
 
       for (let i = 0; i < 12; i++) {
         const rad = (i * 30 * Math.PI) / 180;
@@ -1155,90 +1315,89 @@
         ln.setAttribute('y2', 170 + Math.sin(rad) * 152);
         ln.setAttribute('stroke', 'rgba(148,163,184,0.16)');
         ln.setAttribute('stroke-width', '1');
-        lines.appendChild(ln);
+        spokes.appendChild(ln);
       }
 
-      c.pts.forEach((p) => {
-        const rad = (p.deg * Math.PI) / 180;
+      c.nodes.forEach((n) => {
+        const rad = (n.deg * Math.PI) / 180;
         const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         dot.setAttribute('cx', 170 + Math.cos(rad) * 96);
         dot.setAttribute('cy', 170 + Math.sin(rad) * 96);
         dot.setAttribute('r', '5');
-        dot.setAttribute('fill', p.color);
-        markers.appendChild(dot);
+        dot.setAttribute('fill', n.color);
+        planets.appendChild(dot);
 
         const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
         lbl.setAttribute('x', 170 + Math.cos(rad) * 134);
         lbl.setAttribute('y', 170 + Math.sin(rad) * 134 + 3);
-        lbl.setAttribute('fill', p.color);
+        lbl.setAttribute('fill', n.color);
         lbl.setAttribute('font-size', '8.2');
         lbl.setAttribute('font-weight', 'bold');
         lbl.setAttribute('text-anchor', 'middle');
-        lbl.textContent = p.label;
-        markers.appendChild(lbl);
+        lbl.textContent = n.label;
+        planets.appendChild(lbl);
       });
 
-      const grid = document.getElementById('astroCards');
+      const grid = document.getElementById('astroBreakdownGrid');
       grid.innerHTML = '';
       c.cards.forEach((item) => {
         const div = document.createElement('div');
-        div.className = 'astro-box';
+        div.className = 'astro-item';
         div.innerHTML = `
           <div class="a-title">${item.title}</div>
           <div class="a-sub">${item.sub}</div>
-          <div class="a-text">${item.text}</div>
+          <div class="a-body">${item.body || item.text || ''}</div>
         `;
         grid.appendChild(div);
       });
     }
 
-    function selectChart(key, btn) {
-      chartMode = key;
+    function switchChart(key, btn) {
+      activeChart = key;
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      drawChart(key);
+      renderAstro(key);
     }
 
     function renderMilestones(days) {
-      const grid = document.getElementById('milestonesGrid');
-      grid.innerHTML = '';
-      arcMilestones.forEach((m, idx) => {
-        const prevDay = idx === 0 ? 0 : arcMilestones[idx - 1].day;
-        const isCurrent = days >= prevDay && days < m.day;
+      const box = document.getElementById('milestonesContainer');
+      box.innerHTML = '';
+      milestones.forEach((m, i) => {
+        const prev = i === 0 ? 0 : milestones[i - 1].day;
+        const isCurrent = days >= prev && days < m.day;
         const dt = new Date(START_MS + m.day * 86400000);
         const dtStr = dt.toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric' });
         const card = document.createElement('div');
-        card.className = `milestone ${isCurrent ? 'current' : ''}`;
+        card.className = `m-card ${isCurrent ? 'active' : ''}`;
         card.innerHTML = `
-          <div class="m-badge">${m.badge}</div>
-          <div class="m-name">${m.title}</div>
-          <div class="m-target">${dtStr}</div>
-          <div class="m-copy">${m.copy}</div>
+          <div class="tag">${m.tag}</div>
+          <div class="name">${m.title}</div>
+          <div class="date">${dtStr}</div>
+          <div class="desc">${m.desc}</div>
         `;
-        grid.appendChild(card);
+        box.appendChild(card);
       });
     }
 
-    // HABITS
     function renderHabits() {
-      localStorage.setItem(HABIT_STORAGE, JSON.stringify(habitsData));
+      localStorage.setItem(HABITS_KEY, JSON.stringify(habits));
       const list = document.getElementById('habitsList');
       list.innerHTML = '';
       let done = 0;
 
-      habitsData.forEach((h) => {
+      habits.forEach((h) => {
         if (h.done) done++;
         const row = document.createElement('div');
-        row.className = `habit-item ${h.done ? 'done' : ''}`;
+        row.className = `habit-row ${h.done ? 'done' : ''}`;
         row.innerHTML = `
           <div class="habit-left">
-            <div class="tick"></div>
+            <div class="check-box"></div>
             <div>
-              <div class="h-name">${h.name}</div>
+              <div class="h-title">${h.title}</div>
               <div class="h-sub">${h.sub}</div>
             </div>
           </div>
-          <span class="badge-count">${h.streak || 1}d</span>
+          <span class="streak-tag">${h.streak || 1}d</span>
         `;
         row.addEventListener('click', () => {
           h.done = !h.done;
@@ -1248,54 +1407,53 @@
         list.appendChild(row);
       });
 
-      document.getElementById('habitScore').textContent = `${done} / ${habitsData.length}`;
-      const pct = habitsData.length ? Math.round((done / habitsData.length) * 100) : 0;
-      document.getElementById('habitCaption').textContent = `${pct}% of daily habits completed`;
+      document.getElementById('habitMetric').textContent = `${done} / ${habits.length}`;
+      const pct = habits.length ? Math.round((done / habits.length) * 100) : 0;
+      document.getElementById('habitSub').textContent = `${pct}% completed today`;
     }
 
-    function addNewHabit() {
-      const inp = document.getElementById('habitInput');
-      const val = inp.value.trim();
-      if (!val) return;
-      habitsData.push({ id: 'hb-' + Date.now(), name: val, sub: 'Personal habit', streak: 1, done: false });
+    function addHabitItem() {
+      const inp = document.getElementById('newHabitText');
+      const v = inp.value.trim();
+      if (!v) return;
+      habits.push({ id: 'dh-' + Date.now(), title: v, sub: 'Custom habit', streak: 1, done: false });
       inp.value = '';
       renderHabits();
     }
 
-    function resetAllHabits() {
-      habitsData = habitsData.map(h => ({ ...h, done: false }));
+    function resetHabits() {
+      habits = habits.map(h => ({ ...h, done: false }));
       renderHabits();
     }
 
-    // NOTES & JOURNAL
-    function renderEntries() {
-      localStorage.setItem(ENTRY_STORAGE, JSON.stringify(entriesData));
-      document.getElementById('entryCounter').textContent = `${entriesData.length} Saved`;
-      const feed = document.getElementById('entryFeed');
+    function renderNotes() {
+      localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+      document.getElementById('notesBadge').textContent = `${notes.length} ${notes.length === 1 ? 'Entry' : 'Entries'}`;
+      const feed = document.getElementById('notesFeed');
       feed.innerHTML = '';
 
-      entriesData.forEach((e) => {
-        const card = document.createElement('div');
-        card.className = 'feed-card';
-        card.innerHTML = `
-          <div class="feed-meta">
-            <span>${e.kind}${e.heading ? ' • ' + e.heading : ''}</span>
-            <div style="display:flex; gap:10px; align-items:center;">
-              <span style="color:var(--ink-muted); font-weight:400;">${e.time}</span>
-              <button class="btn-remove" onclick="removeEntry('${e.id}')">Remove</button>
+      notes.forEach((n) => {
+        const div = document.createElement('div');
+        div.className = 'feed-item';
+        div.innerHTML = `
+          <div class="feed-head">
+            <span>${n.category}${n.title ? ' • ' + n.title : ''}</span>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <span style="color:var(--ink-muted); font-weight:400;">${n.time}</span>
+              <button class="del-btn" onclick="deleteNote('${n.id}')">Delete</button>
             </div>
           </div>
-          <div class="feed-body">${e.content}</div>
+          <div class="feed-text">${n.body}</div>
         `;
-        feed.appendChild(card);
+        feed.appendChild(div);
       });
     }
 
-    function addEntry() {
-      const kind = document.getElementById('entryKind').value;
-      const heading = document.getElementById('entryHeading').value.trim();
-      const content = document.getElementById('entryContent').value.trim();
-      if (!content) return;
+    function saveNoteEntry() {
+      const category = document.getElementById('noteCategory').value;
+      const title = document.getElementById('noteTitle').value.trim();
+      const body = document.getElementById('noteBody').value.trim();
+      if (!body) return;
 
       const stamp = new Date().toLocaleString('en-GB', {
         timeZone: 'Asia/Kolkata',
@@ -1307,60 +1465,58 @@
         hour12: true
       }) + ' IST';
 
-      entriesData.unshift({ id: 'e-' + Date.now(), kind, heading, content, time: stamp });
-      document.getElementById('entryHeading').value = '';
-      document.getElementById('entryContent').value = '';
-      renderEntries();
+      notes.unshift({ id: 'n-' + Date.now(), category, title, body, time: stamp });
+      document.getElementById('noteTitle').value = '';
+      document.getElementById('noteBody').value = '';
+      renderNotes();
     }
 
-    function removeEntry(id) {
-      entriesData = entriesData.filter(x => x.id !== id);
-      renderEntries();
+    function deleteNote(id) {
+      notes = notes.filter(n => n.id !== id);
+      renderNotes();
     }
 
-    // FOCUS TIMER
-    let secLeft = 45 * 60;
-    let timerRef = null;
+    let sec = 45 * 60;
+    let intervalId = null;
 
-    function paintTimer() {
-      const m = Math.floor(secLeft / 60);
-      const s = secLeft % 60;
-      document.getElementById('timerReadout').textContent =
-        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    function drawTimer() {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      document.getElementById('timerDisplay').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
-    function startTimer() {
-      if (timerRef) return;
-      timerRef = setInterval(() => {
-        if (secLeft > 0) {
-          secLeft--;
-          paintTimer();
+    function runTimer() {
+      if (intervalId) return;
+      intervalId = setInterval(() => {
+        if (sec > 0) {
+          sec--;
+          drawTimer();
         } else {
-          stopTimer();
+          pauseTimer();
         }
       }, 1000);
     }
 
-    function stopTimer() {
-      clearInterval(timerRef);
-      timerRef = null;
+    function pauseTimer() {
+      clearInterval(intervalId);
+      intervalId = null;
     }
 
-    function setTimer(mins) {
-      stopTimer();
-      secLeft = mins * 60;
-      paintTimer();
+    function resetTimer(mins) {
+      pauseTimer();
+      sec = mins * 60;
+      drawTimer();
     }
 
-    function computeDeal() {
-      const v = parseFloat(document.getElementById('dealVol').value) || 0;
-      const r = parseFloat(document.getElementById('dealRate').value) || 0;
-      document.getElementById('dealResult').textContent =
+    function calcMargin() {
+      const v = parseFloat(document.getElementById('volInput').value) || 0;
+      const r = parseFloat(document.getElementById('rateInput').value) || 0;
+      document.getElementById('marginOutput').textContent =
         `Estimated Gross: $${(v * r).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     }
 
-    function computeDayDate() {
-      const d = Math.max(1, Math.min(365, parseInt(document.getElementById('dayQuery').value, 10) || 1));
+    function calcDayTarget() {
+      const d = Math.max(1, Math.min(365, parseInt(document.getElementById('dayInput').value, 10) || 1));
       const dt = new Date(START_MS + d * 86400000);
       const str = dt.toLocaleDateString('en-GB', {
         timeZone: 'Asia/Kolkata',
@@ -1369,14 +1525,26 @@
         month: 'short',
         year: 'numeric'
       });
-      document.getElementById('dayResult').textContent = `Day ${d}: ${str} (05:05 AM IST)`;
+      document.getElementById('dayOutput').textContent = `Day ${d}: ${str} (05:05 AM IST)`;
     }
 
-    function syncLive() {
+    function spawnMotes() {
+      const field = document.getElementById('ambientField');
+      for (let i = 0; i < 16; i++) {
+        const m = document.createElement('div');
+        m.className = 'mote';
+        m.style.left = `${(i * 6.5) % 100}%`;
+        m.style.animationDuration = `${10 + (i % 7) * 2}s`;
+        m.style.animationDelay = `${-(i * 1.4)}s`;
+        field.appendChild(m);
+      }
+    }
+
+    function updateLoop() {
       const now = new Date();
-      document.getElementById('clockNow').textContent =
+      document.getElementById('liveClock').textContent =
         now.toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: true }).toUpperCase() + ' IST';
-      document.getElementById('dateNow').textContent =
+      document.getElementById('liveDate').textContent =
         now.toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'long', day: '2-digit', month: 'short', year: 'numeric' });
 
       const elapsed = Math.max(0, now.getTime() - START_MS);
@@ -1386,40 +1554,42 @@
       const m = Math.floor((totalSec % 3600) / 60);
       const s = totalSec % 60;
 
-      document.getElementById('streakDays').textContent = `${days.toFixed(2)} DAYS`;
-      document.getElementById('streakSub').textContent = `${h}h ${m}m ${s}s since 05:05 AM`;
+      document.getElementById('streakMetric').textContent = `${days.toFixed(2)} DAYS`;
+      document.getElementById('heroStreak').textContent = `${days.toFixed(2)} DAYS`;
+      document.getElementById('elapsedSub').textContent = `${h}h ${m}m ${s}s elapsed`;
 
-      const pct = Math.min(100, (elapsed / YEAR_MS) * 100);
+      const pct = Math.min(100, (elapsed / ONE_YEAR_MS) * 100);
       const rem = Math.max(0, 365 - days).toFixed(1);
-      document.getElementById('yearPct').textContent = `${pct.toFixed(2)}%`;
-      document.getElementById('yearRem').textContent = `${rem} days to 04 Dec 2027`;
-      document.getElementById('arcPctText').textContent = `${pct.toFixed(2)}% Complete`;
-      document.getElementById('arcFill').style.width = `${pct}%`;
+      document.getElementById('yearMetric').textContent = `${pct.toFixed(2)}%`;
+      document.getElementById('remMetric').textContent = `${rem} days to 04 Dec 2027`;
+      document.getElementById('arcPctTag').textContent = `${pct.toFixed(2)}% Complete`;
+      document.getElementById('yearProgressFill').style.width = `${pct}%`;
 
       if (days >= 180) {
-        document.getElementById('phaseLabel').textContent = 'H2 Mastery';
-        document.getElementById('phaseSub').textContent = 'Days 181–365 • Sovereign Expansion';
+        document.getElementById('phaseMetric').textContent = 'H2 Mastery';
+        document.getElementById('phaseCaption').textContent = 'Days 181–365 • Sovereign Expansion';
       } else if (days >= 90) {
-        document.getElementById('phaseLabel').textContent = 'Q2 Momentum';
-        document.getElementById('phaseSub').textContent = 'Days 91–180 • Compounding Poise';
+        document.getElementById('phaseMetric').textContent = 'Q2 Momentum';
+        document.getElementById('phaseCaption').textContent = 'Days 91–180 • Compounding Poise';
       } else {
-        document.getElementById('phaseLabel').textContent = 'Q1 Foundation';
-        document.getElementById('phaseSub').textContent = 'Days 1–90 • Composure & Rhythm';
+        document.getElementById('phaseMetric').textContent = 'Q1 Foundation';
+        document.getElementById('phaseCaption').textContent = 'Days 1–90 • Composure & Rhythm';
       }
 
       renderMilestones(days);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      renderEditorial();
-      drawChart(chartMode);
+      spawnMotes();
+      renderRedditAndDispatch();
+      renderAstro(activeChart);
       renderHabits();
-      renderEntries();
-      paintTimer();
-      computeDeal();
-      computeDayDate();
-      syncLive();
-      setInterval(syncLive, 1000);
+      renderNotes();
+      drawTimer();
+      calcMargin();
+      calcDayTarget();
+      updateLoop();
+      setInterval(updateLoop, 1000);
     });
   </script>
 </body>
